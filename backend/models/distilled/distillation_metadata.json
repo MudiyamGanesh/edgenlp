@@ -1,0 +1,57 @@
+{
+  "teacher_model_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "student_architecture": "BERT-Tiny (2L-128H-2A)",
+  "student_parameters": 4386178,
+  "teacher_parameters": 66955010,
+  "parameter_reduction_ratio": 15.27,
+  "training_samples": 1108,
+  "epochs": 5,
+  "batch_size": 32,
+  "learning_rate": 0.0003,
+  "temperature": 2.0,
+  "alpha": 0.5,
+  "training_time_seconds": 64.43,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.4785836458206176,
+      "loss_soft": 2.2660650798252653,
+      "loss_hard": 0.69110221522195,
+      "val_accuracy": 0.5
+    },
+    {
+      "epoch": 2,
+      "loss": 1.1831855637686592,
+      "loss_soft": 1.8433877570288522,
+      "loss_hard": 0.5229833628450121,
+      "val_accuracy": 0.9
+    },
+    {
+      "epoch": 3,
+      "loss": 0.6568854510784149,
+      "loss_soft": 1.004507735797337,
+      "loss_hard": 0.3092631689139775,
+      "val_accuracy": 0.9
+    },
+    {
+      "epoch": 4,
+      "loss": 0.29941428410155435,
+      "loss_soft": 0.45345087093966346,
+      "loss_hard": 0.1453776958265475,
+      "val_accuracy": 1.0
+    },
+    {
+      "epoch": 5,
+      "loss": 0.18445093919123923,
+      "loss_soft": 0.2626453056931496,
+      "loss_hard": 0.10625657304190099,
+      "val_accuracy": 0.9
+    }
+  ],
+  "final_val_accuracy": 0.9,
+  "torch_artifact": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilled\\student_model.pt",
+  "onnx_fp32_artifact": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilled\\student_fp32.onnx",
+  "onnx_int8_artifact": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilled\\student_int8.onnx",
+  "onnx_fp32_size_mb": 16.79,
+  "onnx_int8_size_mb": 4.3
+}

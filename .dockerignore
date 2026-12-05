@@ -8,6 +8,10 @@ venv
 frontend
 android
 embedded
-backend/models
+backend/models/*
+!backend/models/distilled/
+backend/models/distilled/*
+!backend/models/distilled/student_int8.onnx
+!backend/models/distilled/distillation_metadata.json
 edgenlp-logo.png
 README.md

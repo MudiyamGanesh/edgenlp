@@ -10,4 +10,8 @@ frontend/node_modules/
 frontend/dist/
 
 # Large / Unused Model Binaries (downloaded/exported on demand if needed)
-backend/models/
+backend/models/*
+!backend/models/distilled/
+backend/models/distilled/*
+!backend/models/distilled/student_int8.onnx
+!backend/models/distilled/distillation_metadata.json
