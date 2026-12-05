@@ -1,0 +1,22 @@
+[
+  { "id": "intent-01", "text": "I lost my wallet, please freeze my account immediately.", "label": "freeze_account" },
+  { "id": "intent-02", "text": "I cannot find my debit card, please report it as lost.", "label": "report_lost_card" },
+  { "id": "intent-03", "text": "What is the current exchange rate from USD to EUR?", "label": "exchange_rate" },
+  { "id": "intent-04", "text": "What is the weather forecast for Seattle this weekend?", "label": "weather" },
+  { "id": "intent-05", "text": "Set an alarm for 6:30 AM tomorrow morning.", "label": "alarm" },
+  { "id": "intent-06", "text": "Find and book a flight from New York to London next Friday.", "label": "book_flight" },
+  { "id": "intent-07", "text": "What are the latest customer reviews for that Italian restaurant downtown?", "label": "restaurant_reviews" },
+  { "id": "intent-08", "text": "Can you check my current credit score for me?", "label": "credit_score" },
+  { "id": "intent-09", "text": "I need to pay my electric bill right now.", "label": "pay_bill" },
+  { "id": "intent-10", "text": "How do you translate good morning into Spanish?", "label": "translate" },
+  { "id": "intent-11", "text": "What time is it right now in Tokyo?", "label": "time" },
+  { "id": "intent-12", "text": "Show me what appointments are scheduled on my calendar today.", "label": "calendar" },
+  { "id": "intent-13", "text": "Is flight AA100 currently on time or delayed?", "label": "flight_status" },
+  { "id": "intent-14", "text": "How many calories are in a slice of cheese pizza?", "label": "calories" },
+  { "id": "intent-15", "text": "Please cancel my hotel reservation for tonight.", "label": "cancel_reservation" },
+  { "id": "intent-16", "text": "How much money do I owe on my cable bill?", "label": "bill_balance" },
+  { "id": "intent-17", "text": "How do I set up direct deposit with my employer?", "label": "direct_deposit" },
+  { "id": "intent-18", "text": "Give me driving directions to the nearest pharmacy.", "label": "directions" },
+  { "id": "intent-19", "text": "How far is it from Boston to Providence?", "label": "distance" },
+  { "id": "intent-20", "text": "Is there heavy traffic on the highway on the way home?", "label": "traffic" }
+]

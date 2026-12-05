@@ -1,0 +1,16 @@
+{
+  "sentiment_samples": [
+    "The battery life on this device exceeded all my expectations, truly fantastic!",
+    "Customer service was terrible and I waited three weeks with zero updates.",
+    "A remarkably balanced and insightful analysis of edge artificial intelligence.",
+    "The hardware runs hot and crashes whenever heavy workloads are executed.",
+    "Fast delivery, premium build quality, and very straightforward configuration."
+  ],
+  "intent_samples": [
+    "What is the current exchange rate for US dollars to Euros?",
+    "Can you help me cancel my reservation for tonight's flight?",
+    "I lost my credit card and need to freeze my account immediately.",
+    "What is the weather forecast in Seattle for this weekend?",
+    "Set an alarm for 7:30 AM tomorrow morning."
+  ]
+}

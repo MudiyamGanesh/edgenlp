@@ -1,0 +1,60 @@
+{
+  "model_id": "transformersbook/distilbert-base-uncased-distilled-clinc",
+  "sample_count": 2,
+  "runs_per_sample": 15,
+  "total_inferences_per_variant": 30,
+  "model_sizes": {
+    "fp32_size_mb": 255.99,
+    "int8_size_mb": 64.38,
+    "compression_ratio": 3.98,
+    "size_reduction_pct": 74.85
+  },
+  "latency": {
+    "fp32": {
+      "median_ms": 64.31,
+      "mean_ms": 73.05,
+      "p95_ms": 114.95,
+      "min_ms": 46.35,
+      "max_ms": 151.52,
+      "std_ms": 26.29
+    },
+    "int8": {
+      "median_ms": 29.86,
+      "mean_ms": 30.46,
+      "p95_ms": 45.36,
+      "min_ms": 14.96,
+      "max_ms": 53.36,
+      "std_ms": 9.39
+    },
+    "speedup_ratio": 2.15,
+    "latency_reduction_pct": 53.57
+  },
+  "agreement": {
+    "agreement_rate_pct": 100.0,
+    "matching_predictions": 2,
+    "total_tested": 2
+  },
+  "memory": {
+    "baseline_mb": 1135.55,
+    "post_fp32_mb": 1483.02,
+    "post_int8_mb": 1483.54
+  },
+  "sample_comparisons": [
+    {
+      "text": "Please cancel my reservation for tomorrow's flight.",
+      "fp32_label": "cancel_reservation",
+      "fp32_conf": 0.5617,
+      "int8_label": "cancel_reservation",
+      "int8_conf": 0.4299,
+      "match": true
+    },
+    {
+      "text": "What is the current exchange rate from US Dollars to Japanes...",
+      "fp32_label": "exchange_rate",
+      "fp32_conf": 0.8633,
+      "int8_label": "exchange_rate",
+      "int8_conf": 0.8288,
+      "match": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "id": "movie_ticket",
+    "name": "Book a movie ticket",
+    "description": "Reserve or purchase cinema tickets, check movie showtimes, and select theater seating."
+  },
+  {
+    "id": "travel_info",
+    "name": "Ask for travel information",
+    "description": "Inquire about flight departures, hotel reservations, train schedules, travel itineraries, and tourist attractions."
+  },
+  {
+    "id": "security_concern",
+    "name": "Report a security concern",
+    "description": "Report suspicious account activity, freeze credit cards, change compromised passwords, or report a lost mobile device."
+  },
+  {
+    "id": "refund_request",
+    "name": "Request a refund",
+    "description": "Dispute an unexpected credit card charge, return a purchased product, or request reimbursement."
+  },
+  {
+    "id": "store_hours",
+    "name": "Inquire about store hours",
+    "description": "Check physical store opening times, operating hours, office location address, and holiday schedules."
+  }
+]

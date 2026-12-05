@@ -1,0 +1,7 @@
+Variant,Model_ID,Technique,Parameters,Size_MB,Gzip_Size_MB,Compression_Ratio,Median_Latency_ms,P95_Latency_ms,Speedup_Ratio,Accuracy_20,Macro_F1_20,Feasibility
+Teacher Baseline (FP32),distilbert/distilbert-base-uncased-finetuned-sst-2-english,Uncompressed Baseline,66955010,255.55,231.2,1.00x,12.79,53.01,1.00x,1.0,1.0,Desktop / Gateway (x86/ARM64)
+Quantized Teacher (INT8),distilbert/distilbert-base-uncased-finetuned-sst-2-english,Dynamic INT8 Quantization,66955010,64.27,58.1,3.98x,5.85,57.08,2.19x,1.0,1.0,Desktop / Gateway / High-end SBC
+Magnitude Pruned (FP32),distilbert-sst2-pruned,L1 Magnitude Pruning (30% Sparsity),66955010,255.55,203.37,1.00x (Raw) / 1.26x (Gzip),20.97,55.54,0.61x,1.0,1.0,Desktop / Sparse Engine
+Pruned + Quantized (INT8),distilbert-sst2-pruned,30% Pruning + Dynamic INT8,66955010,64.47,45.95,3.96x (Raw) / 5.56x (Gzip),9.02,29.79,1.42x,1.0,1.0,Desktop / Edge Gateway
+Distilled Student (FP32),bert-tiny-sst2-distilled,Knowledge Distillation (BERT-Tiny),4386178,16.79,15.2,15.22x,0.91,1.88,14.05x,1.0,1.0,Mobile / Edge SBC (e.g. Raspberry Pi Zero 2W)
+Distilled + Quantized (INT8),bert-tiny-sst2-distilled,Distillation + Dynamic INT8,4386178,4.3,3.95,59.43x,0.69,1.13,18.54x,0.95,0.9499,Mobile (Android ORT) / Edge SBC / MCU with PSRAM

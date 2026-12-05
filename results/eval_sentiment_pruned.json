@@ -1,0 +1,435 @@
+{
+  "model_id": "distilbert-sst2-pruned",
+  "dataset": "test_sentiment.json",
+  "fp32": {
+    "model_id": "distilbert-sst2-pruned",
+    "precision": "fp32",
+    "dataset": "test_sentiment.json",
+    "total_samples": 20,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "confusion_matrix": {
+      "labels": [
+        "NEGATIVE",
+        "POSITIVE"
+      ],
+      "matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "latency_stats": {
+      "median_ms": 20.51,
+      "mean_ms": 29.18,
+      "p95_ms": 45.28,
+      "total_eval_time_seconds": 0.6
+    },
+    "predictions": [
+      {
+        "id": "sst2-01",
+        "text": "This movie was absolutely wonderful, full of warmth and humor.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 170.35
+      },
+      {
+        "id": "sst2-02",
+        "text": "A breathtaking masterpiece that will resonate with audiences for decades.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 20.369
+      },
+      {
+        "id": "sst2-03",
+        "text": "The performances were stellar and the visual effects were truly dazzling.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 38.698
+      },
+      {
+        "id": "sst2-04",
+        "text": "An inspiring, deeply touching story told with elegance and grace.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 31.377
+      },
+      {
+        "id": "sst2-05",
+        "text": "Brilliant direction and an intelligent screenplay make this a triumph.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 11.405
+      },
+      {
+        "id": "sst2-06",
+        "text": "An exceptionally charming romantic comedy with endless wit and charisma.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 14.36
+      },
+      {
+        "id": "sst2-07",
+        "text": "The film delivers thrilling action sequences and genuine emotional depth.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 13.231
+      },
+      {
+        "id": "sst2-08",
+        "text": "A delightfully inventive and hilarious journey that never loses its momentum.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 19.635
+      },
+      {
+        "id": "sst2-09",
+        "text": "Terrific soundtrack, superb cinematography, and unforgettable dialogue.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 16.053
+      },
+      {
+        "id": "sst2-10",
+        "text": "One of the most satisfying cinematic experiences of the year.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 18.378
+      },
+      {
+        "id": "sst2-11",
+        "text": "A completely boring, dreary film with terrible dialogue and wooden acting.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 21.521
+      },
+      {
+        "id": "sst2-12",
+        "text": "Painfully slow, incoherent, and a total waste of two hours.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 20.388
+      },
+      {
+        "id": "sst2-13",
+        "text": "The plot was an unmitigated disaster and the acting was atrocious.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9995,
+        "inference_time_ms": 28.184
+      },
+      {
+        "id": "sst2-14",
+        "text": "An utterly dreadful and pretentious mess from start to finish.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 25.384
+      },
+      {
+        "id": "sst2-15",
+        "text": "Flat, uninspired direction with characters you cannot bring yourself to care about.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 33.666
+      },
+      {
+        "id": "sst2-16",
+        "text": "Cheap jokes, lazy editing, and embarrassing performances ruin the entire premise.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 21.308
+      },
+      {
+        "id": "sst2-17",
+        "text": "The movie fails on nearly every level, collapsing under its own hollow cliches.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 25.647
+      },
+      {
+        "id": "sst2-18",
+        "text": "An unwatchable trainwreck devoid of any creative originality or soul.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 20.64
+      },
+      {
+        "id": "sst2-19",
+        "text": "Extremely disappointing and frustratingly shallow from beginning to end.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 14.065
+      },
+      {
+        "id": "sst2-20",
+        "text": "Lacks humor, lacks suspense, and leaves the audience thoroughly exhausted.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 18.894
+      }
+    ]
+  },
+  "int8": {
+    "model_id": "distilbert-sst2-pruned",
+    "precision": "int8",
+    "dataset": "test_sentiment.json",
+    "total_samples": 20,
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "confusion_matrix": {
+      "labels": [
+        "NEGATIVE",
+        "POSITIVE"
+      ],
+      "matrix": [
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          10
+        ]
+      ]
+    },
+    "latency_stats": {
+      "median_ms": 7.04,
+      "mean_ms": 13.72,
+      "p95_ms": 42.8,
+      "total_eval_time_seconds": 0.31
+    },
+    "predictions": [
+      {
+        "id": "sst2-01",
+        "text": "This movie was absolutely wonderful, full of warmth and humor.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 8.818
+      },
+      {
+        "id": "sst2-02",
+        "text": "A breathtaking masterpiece that will resonate with audiences for decades.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 43.364
+      },
+      {
+        "id": "sst2-03",
+        "text": "The performances were stellar and the visual effects were truly dazzling.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 6.685
+      },
+      {
+        "id": "sst2-04",
+        "text": "An inspiring, deeply touching story told with elegance and grace.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 42.767
+      },
+      {
+        "id": "sst2-05",
+        "text": "Brilliant direction and an intelligent screenplay make this a triumph.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 6.59
+      },
+      {
+        "id": "sst2-06",
+        "text": "An exceptionally charming romantic comedy with endless wit and charisma.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 6.586
+      },
+      {
+        "id": "sst2-07",
+        "text": "The film delivers thrilling action sequences and genuine emotional depth.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 39.014
+      },
+      {
+        "id": "sst2-08",
+        "text": "A delightfully inventive and hilarious journey that never loses its momentum.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 6.973
+      },
+      {
+        "id": "sst2-09",
+        "text": "Terrific soundtrack, superb cinematography, and unforgettable dialogue.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 6.386
+      },
+      {
+        "id": "sst2-10",
+        "text": "One of the most satisfying cinematic experiences of the year.",
+        "true_label": "POSITIVE",
+        "pred_label": "POSITIVE",
+        "correct": true,
+        "confidence": 0.9998,
+        "inference_time_ms": 5.705
+      },
+      {
+        "id": "sst2-11",
+        "text": "A completely boring, dreary film with terrible dialogue and wooden acting.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 38.411
+      },
+      {
+        "id": "sst2-12",
+        "text": "Painfully slow, incoherent, and a total waste of two hours.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 7.057
+      },
+      {
+        "id": "sst2-13",
+        "text": "The plot was an unmitigated disaster and the acting was atrocious.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9995,
+        "inference_time_ms": 7.014
+      },
+      {
+        "id": "sst2-14",
+        "text": "An utterly dreadful and pretentious mess from start to finish.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 5.588
+      },
+      {
+        "id": "sst2-15",
+        "text": "Flat, uninspired direction with characters you cannot bring yourself to care about.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9996,
+        "inference_time_ms": 8.023
+      },
+      {
+        "id": "sst2-16",
+        "text": "Cheap jokes, lazy editing, and embarrassing performances ruin the entire premise.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 8.813
+      },
+      {
+        "id": "sst2-17",
+        "text": "The movie fails on nearly every level, collapsing under its own hollow cliches.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 7.162
+      },
+      {
+        "id": "sst2-18",
+        "text": "An unwatchable trainwreck devoid of any creative originality or soul.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 7.339
+      },
+      {
+        "id": "sst2-19",
+        "text": "Extremely disappointing and frustratingly shallow from beginning to end.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 5.543
+      },
+      {
+        "id": "sst2-20",
+        "text": "Lacks humor, lacks suspense, and leaves the audience thoroughly exhausted.",
+        "true_label": "NEGATIVE",
+        "pred_label": "NEGATIVE",
+        "correct": true,
+        "confidence": 0.9997,
+        "inference_time_ms": 6.636
+      }
+    ]
+  },
+  "deltas": {
+    "accuracy_delta": 0.0,
+    "macro_f1_delta": 0.0,
+    "latency_reduction_pct": 65.68
+  }
+}

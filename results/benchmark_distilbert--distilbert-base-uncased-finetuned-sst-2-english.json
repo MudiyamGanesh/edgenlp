@@ -1,0 +1,60 @@
+{
+  "model_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "sample_count": 2,
+  "runs_per_sample": 2,
+  "total_inferences_per_variant": 4,
+  "model_sizes": {
+    "fp32_size_mb": 255.55,
+    "int8_size_mb": 64.27,
+    "compression_ratio": 3.98,
+    "size_reduction_pct": 74.85
+  },
+  "latency": {
+    "fp32": {
+      "median_ms": 45.04,
+      "mean_ms": 44.2,
+      "p95_ms": 53.67,
+      "min_ms": 32.99,
+      "max_ms": 53.75,
+      "std_ms": 9.37
+    },
+    "int8": {
+      "median_ms": 26.02,
+      "mean_ms": 27.37,
+      "p95_ms": 45.31,
+      "min_ms": 8.99,
+      "max_ms": 48.44,
+      "std_ms": 14.06
+    },
+    "speedup_ratio": 1.73,
+    "latency_reduction_pct": 42.23
+  },
+  "agreement": {
+    "agreement_rate_pct": 100.0,
+    "matching_predictions": 2,
+    "total_tested": 2
+  },
+  "memory": {
+    "baseline_mb": 556.74,
+    "post_fp32_mb": 813.8,
+    "post_int8_mb": 813.87
+  },
+  "sample_comparisons": [
+    {
+      "text": "Outstanding energy efficiency on embedded processor.",
+      "fp32_label": "POSITIVE",
+      "fp32_conf": 0.9998,
+      "int8_label": "POSITIVE",
+      "int8_conf": 0.9998,
+      "match": true
+    },
+    {
+      "text": "Excessive thermal throttling and poor battery life.",
+      "fp32_label": "NEGATIVE",
+      "fp32_conf": 0.9998,
+      "int8_label": "NEGATIVE",
+      "int8_conf": 0.9998,
+      "match": true
+    }
+  ]
+}

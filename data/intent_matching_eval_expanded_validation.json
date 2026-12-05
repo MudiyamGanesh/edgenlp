@@ -1,0 +1,362 @@
+[
+  {
+    "id": "val-movie-01",
+    "split": "validation",
+    "text": "Can I reserve two seats for the evening screening of the new sci-fi film?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-movie-02",
+    "split": "validation",
+    "text": "What time does the cinema start playing the Saturday matinee?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-movie-03",
+    "split": "validation",
+    "text": "Are there front row seats available for the 3D premiere tonight?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-movie-04",
+    "split": "validation",
+    "text": "I would like to buy a student ticket for the documentary showing at 6 PM.",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-travel-01",
+    "split": "validation",
+    "text": "Is flight AA402 from Chicago to Miami on schedule today?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-travel-02",
+    "split": "validation",
+    "text": "Are there any affordable hotel rooms available near downtown Seattle?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-travel-03",
+    "split": "validation",
+    "text": "What is the fastest train route from Tokyo to Kyoto tomorrow morning?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-travel-04",
+    "split": "validation",
+    "text": "Do I need an international transit visa for a layover in Frankfurt?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-sec-01",
+    "split": "validation",
+    "text": "I lost my phone and someone may have accessed my mobile banking.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-sec-02",
+    "split": "validation",
+    "text": "Please block my debit card immediately because of an unauthorized transaction.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-sec-03",
+    "split": "validation",
+    "text": "I received an alert that my account was logged in from an unfamiliar country.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-sec-04",
+    "split": "validation",
+    "text": "How can I enable two-factor authentication to secure my profile?",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-ref-01",
+    "split": "validation",
+    "text": "I was charged twice for my subscription and I want my money refunded.",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-ref-02",
+    "split": "validation",
+    "text": "How do I return a damaged jacket and receive reimbursement?",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-ref-03",
+    "split": "validation",
+    "text": "The service I paid for was never delivered, please process a full refund.",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-ref-04",
+    "split": "validation",
+    "text": "Where do I submit a formal chargeback request for a defective product?",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-store-01",
+    "split": "validation",
+    "text": "What time does your supermarket close on Sunday evenings?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-store-02",
+    "split": "validation",
+    "text": "Is your downtown retail branch open on Memorial Day?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-store-03",
+    "split": "validation",
+    "text": "What are the holiday opening hours for the customer pickup center?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-store-04",
+    "split": "validation",
+    "text": "Are you open 24 hours during the holiday shopping weekend?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-tech-01",
+    "split": "validation",
+    "text": "My desktop application keeps freezing with error code 0x80040154.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-tech-02",
+    "split": "validation",
+    "text": "The latest software patch caused my display driver to crash repeatedly.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-tech-03",
+    "split": "validation",
+    "text": "I cannot connect to the local database server after updating Windows.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-tech-04",
+    "split": "validation",
+    "text": "My wireless network adapter stops responding every ten minutes.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-bill-01",
+    "split": "validation",
+    "text": "Why was my monthly bill higher than the agreed promotional rate?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-bill-02",
+    "split": "validation",
+    "text": "Where can I download the PDF tax receipt for last month's statement?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-bill-03",
+    "split": "validation",
+    "text": "I need to update the expiration date on my autopay credit card.",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-bill-04",
+    "split": "validation",
+    "text": "Can you explain the breakdown of recurring subscription charges on my account?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-rest-01",
+    "split": "validation",
+    "text": "I would like to book a table for four people this Friday at 7:30 PM.",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-rest-02",
+    "split": "validation",
+    "text": "Do you have gluten-free and vegan dinner options available on the menu?",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-rest-03",
+    "split": "validation",
+    "text": "Can we reserve outdoor patio seating for an anniversary dinner?",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-rest-04",
+    "split": "validation",
+    "text": "Please move our existing dinner booking from 6 PM to 8 PM tonight.",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-pkg-01",
+    "split": "validation",
+    "text": "Where is my parcel right now? The tracking number is 9400100020.",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-pkg-02",
+    "split": "validation",
+    "text": "The courier marked my delivery as completed but I never received the box.",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-pkg-03",
+    "split": "validation",
+    "text": "Can I redirect my incoming package to a nearby pickup locker?",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-pkg-04",
+    "split": "validation",
+    "text": "When is the estimated delivery date for my express ground shipment?",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-app-01",
+    "split": "validation",
+    "text": "I need to schedule an annual routine dental cleaning for next Tuesday.",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-app-02",
+    "split": "validation",
+    "text": "Can I reschedule my dermatologist consultation to next Thursday afternoon?",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-app-03",
+    "split": "validation",
+    "text": "Do you have any open morning appointment slots with Dr. Evans this week?",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-app-04",
+    "split": "validation",
+    "text": "Please cancel my therapy appointment scheduled for tomorrow morning.",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-oos-01",
+    "split": "validation",
+    "text": "What is the boiling point of liquid nitrogen at sea level?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-02",
+    "split": "validation",
+    "text": "Can you give me a simple recipe for banana bread with walnuts?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-03",
+    "split": "validation",
+    "text": "Solve the quadratic equation x squared minus four equals zero.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-04",
+    "split": "validation",
+    "text": "Tell me a humorous joke about computer programmers and coffee.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-05",
+    "split": "validation",
+    "text": "Who won the FIFA World Cup final in nineteen ninety eight?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-06",
+    "split": "validation",
+    "text": "How many moons does the planet Jupiter currently have in orbit?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-07",
+    "split": "validation",
+    "text": "Write a short poem about autumn leaves blowing in the wind.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-08",
+    "split": "validation",
+    "text": "What causes the aurora borealis to appear in northern skies?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-09",
+    "split": "validation",
+    "text": "Explain the concept of quantum entanglement in simple terms.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-10",
+    "split": "validation",
+    "text": "How often should I water a fiddle leaf fig indoor plant?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-11",
+    "split": "validation",
+    "text": "What are the rules of the offside penalty in professional hockey?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-12",
+    "split": "validation",
+    "text": "Who wrote the novel Pride and Prejudice in the nineteenth century?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-13",
+    "split": "validation",
+    "text": "What is the chemical composition of ordinary table sugar?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-14",
+    "split": "validation",
+    "text": "Which country has the longest coastline in the world?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-15",
+    "split": "validation",
+    "text": "How do photosynthesis and cellular respiration differ in plants?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-16",
+    "split": "validation",
+    "text": "Translate the phrase good morning into classical Latin.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-17",
+    "split": "validation",
+    "text": "What is the speed of sound traveling through room temperature air?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-18",
+    "split": "validation",
+    "text": "What are the primary differences between deductive and inductive logic?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-19",
+    "split": "validation",
+    "text": "How do seismologists calculate the epicenter of an earthquake?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-20",
+    "split": "validation",
+    "text": "Can you recommend five classic jazz albums from the nineteen fifties?",
+    "expected_intent": "__unmatched__"
+  }
+]

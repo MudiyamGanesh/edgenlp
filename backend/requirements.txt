@@ -1,0 +1,13 @@
+torch
+transformers
+onnx
+onnxruntime
+numpy
+scikit-learn
+fastapi
+uvicorn[standard]
+pydantic
+psutil
+pytest
+httpx
+onnxscript

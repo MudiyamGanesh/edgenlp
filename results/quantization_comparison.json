@@ -1,0 +1,194 @@
+{
+  "experiment_id": "EXP-REQ-04",
+  "title": "Static vs Dynamic INT8 Quantization Comparison on SST-2 Validation Split",
+  "timestamp_utc": "2026-10-15T00:56:58.023721+00:00",
+  "model_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "sample_count": 1821,
+  "execution_provider": "CPUExecutionProvider",
+  "threads": 8,
+  "calibration_configuration": {
+    "source": "data/sst2_distill_train.json (disjoint from validation split)",
+    "sample_count": 100,
+    "quant_format": "QuantFormat.QDQ",
+    "weight_type": "QInt8",
+    "activation_type": "QUInt8",
+    "per_channel": false
+  },
+  "dynamic_vs_static_agreement_pct": 48.76,
+  "variants": [
+    {
+      "status": "PASS",
+      "model_name": "FP32 Baseline",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilbert--distilbert-base-uncased-finetuned-sst-2-english\\model_fp32.onnx",
+      "size_mb": 255.55,
+      "graph_properties": {
+        "node_count": 694,
+        "has_qdq_nodes": false,
+        "has_qoperator_nodes": false,
+        "op_types_sample": [
+          "Add",
+          "And",
+          "Cast",
+          "Concat",
+          "Constant",
+          "ConstantOfShape",
+          "Div",
+          "Equal",
+          "Erf",
+          "Expand"
+        ]
+      },
+      "sample_count": 1821,
+      "accuracy": 0.9231,
+      "macro_f1": 0.9231,
+      "confusion_matrix": {
+        "tp": 858,
+        "fp": 89,
+        "tn": 823,
+        "fn": 51
+      },
+      "class_metrics": {
+        "positive": {
+          "precision": 0.906,
+          "recall": 0.9439,
+          "f1": 0.9246
+        },
+        "negative": {
+          "precision": 0.9416,
+          "recall": 0.9024,
+          "f1": 0.9216
+        }
+      },
+      "latency_ms": {
+        "median": 177.89,
+        "mean": 204.48,
+        "p90": 315.8,
+        "p95": 373.83,
+        "min": 70.7,
+        "max": 956.81
+      },
+      "throughput_samples_per_sec": 4.89,
+      "agreement_with_fp32_pct": 100.0,
+      "disagreement_count": 0,
+      "speedup_vs_fp32": 1.0,
+      "compression_ratio_vs_fp32": 1.0,
+      "size_reduction_pct": 0.0
+    },
+    {
+      "status": "PASS",
+      "model_name": "Dynamic INT8",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilbert--distilbert-base-uncased-finetuned-sst-2-english\\model_int8.onnx",
+      "size_mb": 64.27,
+      "graph_properties": {
+        "node_count": 838,
+        "has_qdq_nodes": true,
+        "has_qoperator_nodes": true,
+        "op_types_sample": [
+          "Add",
+          "And",
+          "Cast",
+          "Concat",
+          "Constant",
+          "ConstantOfShape",
+          "DequantizeLinear",
+          "Div",
+          "DynamicQuantizeLinear",
+          "Equal"
+        ]
+      },
+      "sample_count": 1821,
+      "accuracy": 0.9231,
+      "macro_f1": 0.9231,
+      "confusion_matrix": {
+        "tp": 851,
+        "fp": 82,
+        "tn": 830,
+        "fn": 58
+      },
+      "class_metrics": {
+        "positive": {
+          "precision": 0.9121,
+          "recall": 0.9362,
+          "f1": 0.924
+        },
+        "negative": {
+          "precision": 0.9347,
+          "recall": 0.9101,
+          "f1": 0.9222
+        }
+      },
+      "latency_ms": {
+        "median": 83.38,
+        "mean": 110.86,
+        "p90": 198.69,
+        "p95": 226.69,
+        "min": 32.93,
+        "max": 573.84
+      },
+      "throughput_samples_per_sec": 9.02,
+      "agreement_with_fp32_pct": 98.02,
+      "disagreement_count": 36,
+      "speedup_vs_fp32": 2.13,
+      "compression_ratio_vs_fp32": 3.98,
+      "size_reduction_pct": 74.85
+    },
+    {
+      "status": "PASS",
+      "model_name": "Static INT8 (QDQ)",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilbert--distilbert-base-uncased-finetuned-sst-2-english\\model_static_int8.onnx",
+      "size_mb": 64.37,
+      "graph_properties": {
+        "node_count": 1421,
+        "has_qdq_nodes": true,
+        "has_qoperator_nodes": false,
+        "op_types_sample": [
+          "Add",
+          "And",
+          "Cast",
+          "Concat",
+          "Constant",
+          "ConstantOfShape",
+          "DequantizeLinear",
+          "Div",
+          "Equal",
+          "Erf"
+        ]
+      },
+      "sample_count": 1821,
+      "accuracy": 0.5008,
+      "macro_f1": 0.3337,
+      "confusion_matrix": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 912,
+        "fn": 909
+      },
+      "class_metrics": {
+        "positive": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "negative": {
+          "precision": 0.5008,
+          "recall": 1.0,
+          "f1": 0.6674
+        }
+      },
+      "latency_ms": {
+        "median": 100.21,
+        "mean": 115.85,
+        "p90": 193.05,
+        "p95": 221.47,
+        "min": 42.91,
+        "max": 459.5
+      },
+      "throughput_samples_per_sec": 8.63,
+      "agreement_with_fp32_pct": 48.0,
+      "disagreement_count": 947,
+      "speedup_vs_fp32": 1.78,
+      "compression_ratio_vs_fp32": 3.97,
+      "size_reduction_pct": 74.81
+    }
+  ]
+}

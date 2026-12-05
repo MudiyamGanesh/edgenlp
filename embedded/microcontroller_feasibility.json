@@ -1,0 +1,185 @@
+{
+  "title": "EdgeNLP Microcontroller & Edge Hardware Feasibility Report",
+  "methodology": "Rigorous hardware constraint static profiling against official datasheet memory layouts.",
+  "findings_summary": "1. Full DistilBERT (FP32 & INT8) is strictly infeasible on all Cortex-M and ESP32 class microcontrollers due to requiring 64MB\u2013255MB Flash and 16MB\u201332MB RAM.\n2. Distilled BERT-Tiny INT8 (4.18 MB Flash, ~1 MB RAM) is feasible on edge Single-Board Computers (Raspberry Pi Zero 2W / Cortex-A53), but still exceeds standard microcontroller internal SRAM (e.g., STM32F4 96KB, ESP32 320KB).\n3. Microcontroller NLP requires either external PSRAM/QSPI Flash architectures or specialized micro-heads (e.g. 64-dim linear projection, 4KB arena).\n4. Operator constraint: TFLite Micro standard kernels lack native Multi-Head Self-Attention layers without proprietary CMSIS-NN extensions or custom operator bindings.",
+  "hardware_targets": {
+    "STM32F401RE_CortexM4": {
+      "name": "STM32F401RE (ARM Cortex-M4 @ 84MHz)",
+      "flash_kb": 512,
+      "sram_kb": 96,
+      "fpu": "Single-precision hardware FPU",
+      "tflite_micro_supported": true
+    },
+    "STM32H743ZI_CortexM7": {
+      "name": "STM32H743ZI (ARM Cortex-M7 @ 480MHz)",
+      "flash_kb": 2048,
+      "sram_kb": 1024,
+      "fpu": "Double-precision hardware FPU",
+      "tflite_micro_supported": true
+    },
+    "ESP32_Xtensa": {
+      "name": "ESP32-WROOM-32 (Xtensa Dual-Core @ 240MHz)",
+      "flash_kb": 4096,
+      "sram_kb": 520,
+      "fpu": "Single-precision hardware FPU",
+      "tflite_micro_supported": true
+    },
+    "RaspberryPi_RP2040": {
+      "name": "Raspberry Pi RP2040 (Dual Cortex-M0+ @ 133MHz)",
+      "flash_kb": 2048,
+      "sram_kb": 264,
+      "fpu": "No hardware FPU (Software emulation)",
+      "tflite_micro_supported": true
+    },
+    "CortexA_SBC_Baseline": {
+      "name": "Raspberry Pi Zero 2 W (Quad Cortex-A53 @ 1GHz)",
+      "flash_kb": 16777216,
+      "sram_kb": 524288,
+      "fpu": "ARM NEON SIMD + VFPv4",
+      "tflite_micro_supported": true
+    }
+  },
+  "model_matrix": {
+    "DistilBERT_FP32": {
+      "model_name": "DistilBERT-base-uncased (Reference Teacher)",
+      "parameters": 66955010,
+      "flash_required_kb": 261543.0,
+      "ram_required_kb": 32000,
+      "compatibility": {
+        "STM32F401RE_CortexM4": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 261031.0 KB and RAM by 31904.0 KB."
+        },
+        "STM32H743ZI_CortexM7": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 259495.0 KB and RAM by 30976.0 KB."
+        },
+        "ESP32_Xtensa": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 257447.0 KB and RAM by 31480.0 KB."
+        },
+        "RaspberryPi_RP2040": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 259495.0 KB and RAM by 31736.0 KB."
+        },
+        "CortexA_SBC_Baseline": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        }
+      }
+    },
+    "DistilBERT_INT8": {
+      "model_name": "DistilBERT Dynamic INT8 Quantized",
+      "parameters": 66955010,
+      "flash_required_kb": 65385.8,
+      "ram_required_kb": 16000,
+      "compatibility": {
+        "STM32F401RE_CortexM4": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 64873.8 KB and RAM by 15904.0 KB."
+        },
+        "STM32H743ZI_CortexM7": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 63337.8 KB and RAM by 14976.0 KB."
+        },
+        "ESP32_Xtensa": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 61289.8 KB and RAM by 15480.0 KB."
+        },
+        "RaspberryPi_RP2040": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 63337.8 KB and RAM by 15736.0 KB."
+        },
+        "CortexA_SBC_Baseline": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        }
+      }
+    },
+    "BERT_Tiny_FP32": {
+      "model_name": "BERT-Tiny Student FP32 (2L-128H)",
+      "parameters": 4386178,
+      "flash_required_kb": 17133.5,
+      "ram_required_kb": 2048,
+      "compatibility": {
+        "STM32F401RE_CortexM4": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 16621.5 KB and RAM by 1952.0 KB."
+        },
+        "STM32H743ZI_CortexM7": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 15085.5 KB and RAM by 1024.0 KB."
+        },
+        "ESP32_Xtensa": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 13037.5 KB and RAM by 1528.0 KB."
+        },
+        "RaspberryPi_RP2040": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 15085.5 KB and RAM by 1784.0 KB."
+        },
+        "CortexA_SBC_Baseline": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        }
+      }
+    },
+    "BERT_Tiny_INT8": {
+      "model_name": "BERT-Tiny Student INT8 (2L-128H)",
+      "parameters": 4386178,
+      "flash_required_kb": 4283.4,
+      "ram_required_kb": 1024,
+      "compatibility": {
+        "STM32F401RE_CortexM4": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 3771.4 KB and RAM by 928.0 KB."
+        },
+        "STM32H743ZI_CortexM7": {
+          "verdict": "INFEASIBLE_FLASH",
+          "detail": "Flash capacity exceeded by 2235.4 KB."
+        },
+        "ESP32_Xtensa": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 187.4 KB and RAM by 504.0 KB."
+        },
+        "RaspberryPi_RP2040": {
+          "verdict": "INFEASIBLE_FLASH_AND_RAM",
+          "detail": "Exceeds Flash by 2235.4 KB and RAM by 760.0 KB."
+        },
+        "CortexA_SBC_Baseline": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        }
+      }
+    },
+    "Micro_Linear_Classifier_INT8": {
+      "model_name": "Micro Embedding Classifier Head (64-dim, 2-class INT8)",
+      "parameters": 130,
+      "flash_required_kb": 0.1,
+      "ram_required_kb": 4.0,
+      "compatibility": {
+        "STM32F401RE_CortexM4": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        },
+        "STM32H743ZI_CortexM7": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        },
+        "ESP32_Xtensa": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        },
+        "RaspberryPi_RP2040": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        },
+        "CortexA_SBC_Baseline": {
+          "verdict": "FEASIBLE",
+          "detail": "Both model weight Flash and runtime SRAM arena fit within target hardware limits."
+        }
+      }
+    }
+  },
+  "verification_status": "Theoretical memory boundary calculation complete. Physical MCU execution unverified due to lack of connected physical hardware board."
+}

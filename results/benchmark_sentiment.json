@@ -1,0 +1,60 @@
+{
+  "model_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+  "sample_count": 2,
+  "runs_per_sample": 15,
+  "total_inferences_per_variant": 30,
+  "model_sizes": {
+    "fp32_size_mb": 255.55,
+    "int8_size_mb": 64.27,
+    "compression_ratio": 3.98,
+    "size_reduction_pct": 74.85
+  },
+  "latency": {
+    "fp32": {
+      "median_ms": 12.79,
+      "mean_ms": 18.54,
+      "p95_ms": 53.01,
+      "min_ms": 10.92,
+      "max_ms": 73.05,
+      "std_ms": 14.36
+    },
+    "int8": {
+      "median_ms": 5.85,
+      "mean_ms": 13.07,
+      "p95_ms": 57.08,
+      "min_ms": 4.93,
+      "max_ms": 74.8,
+      "std_ms": 18.35
+    },
+    "speedup_ratio": 2.19,
+    "latency_reduction_pct": 54.26
+  },
+  "agreement": {
+    "agreement_rate_pct": 100.0,
+    "matching_predictions": 2,
+    "total_tested": 2
+  },
+  "memory": {
+    "baseline_mb": 424.54,
+    "post_fp32_mb": 780.25,
+    "post_int8_mb": 780.75
+  },
+  "sample_comparisons": [
+    {
+      "text": "This model performs remarkably fast with very low energy foo...",
+      "fp32_label": "NEGATIVE",
+      "fp32_conf": 0.944,
+      "int8_label": "NEGATIVE",
+      "int8_conf": 0.988,
+      "match": true
+    },
+    {
+      "text": "Excessive latency, severe overheating, and terrible power co...",
+      "fp32_label": "NEGATIVE",
+      "fp32_conf": 0.9995,
+      "int8_label": "NEGATIVE",
+      "int8_conf": 0.9994,
+      "match": true
+    }
+  ]
+}

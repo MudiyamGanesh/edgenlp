@@ -1,0 +1,60 @@
+{
+  "model_id": "bert-tiny-sst2-distilled",
+  "sample_count": 2,
+  "runs_per_sample": 15,
+  "total_inferences_per_variant": 30,
+  "model_sizes": {
+    "fp32_size_mb": 16.79,
+    "int8_size_mb": 4.3,
+    "compression_ratio": 3.9,
+    "size_reduction_pct": 74.39
+  },
+  "latency": {
+    "fp32": {
+      "median_ms": 0.91,
+      "mean_ms": 2.06,
+      "p95_ms": 1.88,
+      "min_ms": 0.69,
+      "max_ms": 33.26,
+      "std_ms": 5.8
+    },
+    "int8": {
+      "median_ms": 0.69,
+      "mean_ms": 1.93,
+      "p95_ms": 1.13,
+      "min_ms": 0.57,
+      "max_ms": 36.85,
+      "std_ms": 6.49
+    },
+    "speedup_ratio": 1.32,
+    "latency_reduction_pct": 24.18
+  },
+  "agreement": {
+    "agreement_rate_pct": 100.0,
+    "matching_predictions": 2,
+    "total_tested": 2
+  },
+  "memory": {
+    "baseline_mb": 1115.69,
+    "post_fp32_mb": 1135.16,
+    "post_int8_mb": 1135.25
+  },
+  "sample_comparisons": [
+    {
+      "text": "This model performs remarkably fast with very low energy foo...",
+      "fp32_label": "POSITIVE",
+      "fp32_conf": 0.9964,
+      "int8_label": "POSITIVE",
+      "int8_conf": 0.9964,
+      "match": true
+    },
+    {
+      "text": "Excessive latency, severe overheating, and terrible power co...",
+      "fp32_label": "NEGATIVE",
+      "fp32_conf": 0.9961,
+      "int8_label": "NEGATIVE",
+      "int8_conf": 0.9961,
+      "match": true
+    }
+  ]
+}

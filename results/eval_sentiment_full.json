@@ -1,0 +1,467 @@
+{
+  "experiment_id": "EXP-REQ-01",
+  "experiment_title": "Full SST-2 Validation Split Empirical Evaluation",
+  "evaluation_timestamp_utc": "2026-10-15T00:32:58Z",
+  "dataset_metadata": {
+    "name": "Stanford Sentiment Treebank v2 (SST-2) Official Validation Split",
+    "file": "data/test_sentiment_full.json",
+    "total_samples": 1821,
+    "class_distribution": {
+      "NEGATIVE": 912,
+      "POSITIVE": 909
+    }
+  },
+  "hardware_environment": {
+    "os": "Windows 11 (Build 10.0.26200)",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "physical_cores": 4,
+    "logical_cores": 8,
+    "ram_total_gb": 15.74,
+    "onnx_threads": 8,
+    "execution_provider": "CPUExecutionProvider"
+  },
+  "software_versions": {
+    "python": "3.14.0",
+    "onnxruntime": "1.31.0",
+    "numpy": "2.5.4",
+    "scipy": "scipy.stats"
+  },
+  "variants": {
+    "teacher_fp32": {
+      "variant_id": "teacher_fp32",
+      "name": "DistilBERT SST-2 Teacher (FP32)",
+      "model_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "precision": "fp32",
+      "parameters": 66955010,
+      "model_size_mb": 255.55,
+      "sample_count": 1821,
+      "correct_count": 1681,
+      "accuracy": 0.9231,
+      "accuracy_95_ci": [
+        0.91,
+        0.9345
+      ],
+      "macro_f1": 0.9231,
+      "macro_precision": 0.9238,
+      "macro_recall": 0.9232,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.9416,
+          "recall": 0.9024,
+          "f1": 0.9216,
+          "support": 912
+        },
+        "POSITIVE": {
+          "precision": 0.906,
+          "recall": 0.9439,
+          "f1": 0.9246,
+          "support": 909
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            823,
+            89
+          ],
+          [
+            51,
+            858
+          ]
+        ]
+      },
+      "latency": {
+        "median_ms": 29.95,
+        "mean_ms": 34.31,
+        "p95_ms": 69.98,
+        "p99_ms": 101.47,
+        "min_ms": 10.25,
+        "max_ms": 225.03,
+        "std_ms": 20.01,
+        "tokenization_median_ms": 0.87,
+        "tokenization_mean_ms": 0.92,
+        "total_evaluation_wall_seconds": 64.62,
+        "throughput_samples_per_sec": 28.18
+      }
+    },
+    "teacher_int8": {
+      "variant_id": "teacher_int8",
+      "name": "DistilBERT SST-2 Teacher (Dynamic INT8)",
+      "model_id": "distilbert/distilbert-base-uncased-finetuned-sst-2-english",
+      "precision": "int8",
+      "parameters": 66955010,
+      "model_size_mb": 64.27,
+      "sample_count": 1821,
+      "correct_count": 1677,
+      "accuracy": 0.9209,
+      "accuracy_95_ci": [
+        0.9076,
+        0.9324
+      ],
+      "macro_f1": 0.9209,
+      "macro_precision": 0.9212,
+      "macro_recall": 0.9209,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.9315,
+          "recall": 0.909,
+          "f1": 0.9201,
+          "support": 912
+        },
+        "POSITIVE": {
+          "precision": 0.9108,
+          "recall": 0.9329,
+          "f1": 0.9217,
+          "support": 909
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            829,
+            83
+          ],
+          [
+            61,
+            848
+          ]
+        ]
+      },
+      "latency": {
+        "median_ms": 7.59,
+        "mean_ms": 8.77,
+        "p95_ms": 17.02,
+        "p99_ms": 31.09,
+        "min_ms": 3.51,
+        "max_ms": 68.4,
+        "std_ms": 5.08,
+        "tokenization_median_ms": 0.45,
+        "tokenization_mean_ms": 0.49,
+        "total_evaluation_wall_seconds": 17.13,
+        "throughput_samples_per_sec": 106.29
+      }
+    },
+    "pruned_fp32": {
+      "variant_id": "pruned_fp32",
+      "name": "DistilBERT SST-2 Pruned 30% (FP32)",
+      "model_id": "distilbert-sst2-pruned",
+      "precision": "fp32",
+      "parameters": 66955010,
+      "model_size_mb": 255.55,
+      "sample_count": 1821,
+      "correct_count": 1677,
+      "accuracy": 0.9209,
+      "accuracy_95_ci": [
+        0.9076,
+        0.9324
+      ],
+      "macro_f1": 0.9209,
+      "macro_precision": 0.9211,
+      "macro_recall": 0.9209,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.9295,
+          "recall": 0.9112,
+          "f1": 0.9203,
+          "support": 912
+        },
+        "POSITIVE": {
+          "precision": 0.9126,
+          "recall": 0.9307,
+          "f1": 0.9216,
+          "support": 909
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            831,
+            81
+          ],
+          [
+            63,
+            846
+          ]
+        ]
+      },
+      "latency": {
+        "median_ms": 16.36,
+        "mean_ms": 19.95,
+        "p95_ms": 43.0,
+        "p99_ms": 65.88,
+        "min_ms": 9.83,
+        "max_ms": 100.86,
+        "std_ms": 10.85,
+        "tokenization_median_ms": 0.46,
+        "tokenization_mean_ms": 0.52,
+        "total_evaluation_wall_seconds": 37.55,
+        "throughput_samples_per_sec": 48.49
+      }
+    },
+    "pruned_int8": {
+      "variant_id": "pruned_int8",
+      "name": "DistilBERT SST-2 Pruned 30% (Dynamic INT8)",
+      "model_id": "distilbert-sst2-pruned",
+      "precision": "int8",
+      "parameters": 66955010,
+      "model_size_mb": 64.47,
+      "sample_count": 1821,
+      "correct_count": 1672,
+      "accuracy": 0.9182,
+      "accuracy_95_ci": [
+        0.9047,
+        0.9299
+      ],
+      "macro_f1": 0.9182,
+      "macro_precision": 0.9182,
+      "macro_recall": 0.9182,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.9215,
+          "recall": 0.9145,
+          "f1": 0.918,
+          "support": 912
+        },
+        "POSITIVE": {
+          "precision": 0.9148,
+          "recall": 0.9219,
+          "f1": 0.9184,
+          "support": 909
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            834,
+            78
+          ],
+          [
+            71,
+            838
+          ]
+        ]
+      },
+      "latency": {
+        "median_ms": 7.66,
+        "mean_ms": 8.13,
+        "p95_ms": 13.8,
+        "p99_ms": 18.52,
+        "min_ms": 3.78,
+        "max_ms": 26.25,
+        "std_ms": 3.0,
+        "tokenization_median_ms": 0.44,
+        "tokenization_mean_ms": 0.47,
+        "total_evaluation_wall_seconds": 15.92,
+        "throughput_samples_per_sec": 114.35
+      }
+    },
+    "student_fp32": {
+      "variant_id": "student_fp32",
+      "name": "BERT-Tiny SST-2 Distilled Student (FP32)",
+      "model_id": "bert-tiny-sst2-distilled",
+      "precision": "fp32",
+      "parameters": 4386178,
+      "model_size_mb": 16.79,
+      "sample_count": 1821,
+      "correct_count": 1369,
+      "accuracy": 0.7518,
+      "accuracy_95_ci": [
+        0.7314,
+        0.7711
+      ],
+      "macro_f1": 0.751,
+      "macro_precision": 0.755,
+      "macro_recall": 0.7519,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.784,
+          "recall": 0.6963,
+          "f1": 0.7375,
+          "support": 912
+        },
+        "POSITIVE": {
+          "precision": 0.726,
+          "recall": 0.8075,
+          "f1": 0.7646,
+          "support": 909
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            635,
+            277
+          ],
+          [
+            175,
+            734
+          ]
+        ]
+      },
+      "latency": {
+        "median_ms": 0.77,
+        "mean_ms": 0.88,
+        "p95_ms": 1.51,
+        "p99_ms": 2.76,
+        "min_ms": 0.5,
+        "max_ms": 4.83,
+        "std_ms": 0.42,
+        "tokenization_median_ms": 0.31,
+        "tokenization_mean_ms": 0.34,
+        "total_evaluation_wall_seconds": 2.35,
+        "throughput_samples_per_sec": 774.01
+      }
+    },
+    "student_int8": {
+      "variant_id": "student_int8",
+      "name": "BERT-Tiny SST-2 Distilled Student (Dynamic INT8)",
+      "model_id": "bert-tiny-sst2-distilled",
+      "precision": "int8",
+      "parameters": 4386178,
+      "model_size_mb": 4.3,
+      "sample_count": 1821,
+      "correct_count": 1367,
+      "accuracy": 0.7507,
+      "accuracy_95_ci": [
+        0.7303,
+        0.77
+      ],
+      "macro_f1": 0.7498,
+      "macro_precision": 0.7547,
+      "macro_recall": 0.7508,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.787,
+          "recall": 0.6886,
+          "f1": 0.7345,
+          "support": 912
+        },
+        "POSITIVE": {
+          "precision": 0.7224,
+          "recall": 0.813,
+          "f1": 0.765,
+          "support": 909
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            628,
+            284
+          ],
+          [
+            170,
+            739
+          ]
+        ]
+      },
+      "latency": {
+        "median_ms": 0.75,
+        "mean_ms": 0.98,
+        "p95_ms": 1.74,
+        "p99_ms": 3.21,
+        "min_ms": 0.41,
+        "max_ms": 51.16,
+        "std_ms": 1.87,
+        "tokenization_median_ms": 0.32,
+        "tokenization_mean_ms": 0.39,
+        "total_evaluation_wall_seconds": 2.67,
+        "throughput_samples_per_sec": 681.36
+      }
+    }
+  },
+  "paired_comparisons": {
+    "teacher_fp32_vs_int8": {
+      "agreement_count": 1781,
+      "agreement_pct": 97.8,
+      "accuracy_delta_pp": -0.22,
+      "mcnemar_test": {
+        "contingency_table": {
+          "both_correct": 1659,
+          "model_a_only_correct": 22,
+          "model_b_only_correct": 18,
+          "both_wrong": 122,
+          "total_discordant": 40
+        },
+        "mcnemar_statistic": 0.225,
+        "p_value": 0.635256,
+        "statistically_significant_at_005": false
+      }
+    },
+    "pruned_fp32_vs_int8": {
+      "agreement_count": 1800,
+      "agreement_pct": 98.85,
+      "accuracy_delta_pp": -0.27,
+      "mcnemar_test": {
+        "contingency_table": {
+          "both_correct": 1664,
+          "model_a_only_correct": 13,
+          "model_b_only_correct": 8,
+          "both_wrong": 136,
+          "total_discordant": 21
+        },
+        "mcnemar_statistic": 0.7619,
+        "p_value": 0.382733,
+        "statistically_significant_at_005": false
+      }
+    },
+    "student_fp32_vs_int8": {
+      "agreement_count": 1799,
+      "agreement_pct": 98.79,
+      "accuracy_delta_pp": -0.11,
+      "mcnemar_test": {
+        "contingency_table": {
+          "both_correct": 1357,
+          "model_a_only_correct": 12,
+          "model_b_only_correct": 10,
+          "both_wrong": 442,
+          "total_discordant": 22
+        },
+        "mcnemar_statistic": 0.0455,
+        "p_value": 0.83117,
+        "statistically_significant_at_005": false
+      }
+    },
+    "teacher_fp32_vs_student_int8": {
+      "agreement_count": 1375,
+      "agreement_pct": 75.51,
+      "accuracy_delta_pp": -17.24,
+      "mcnemar_test": {
+        "contingency_table": {
+          "both_correct": 1301,
+          "model_a_only_correct": 380,
+          "model_b_only_correct": 66,
+          "both_wrong": 74,
+          "total_discordant": 446
+        },
+        "mcnemar_statistic": 219.6614,
+        "p_value": 0.0,
+        "statistically_significant_at_005": true
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+model_variant,model_size_mb,compression_ratio,size_reduction_pct,accuracy,macro_f1,agreement_vs_fp32_pct,disagreement_count,median_latency_ms,mean_latency_ms,p95_latency_ms,speedup_vs_fp32,throughput_samples_per_sec
+FP32 Baseline,255.55,1.0,0.0,0.9231,0.9231,100.0,0,177.89,204.48,373.83,1.0,4.89
+Dynamic INT8,64.27,3.98,74.85,0.9231,0.9231,98.02,36,83.38,110.86,226.69,2.13,9.02
+Static INT8 (QDQ),64.37,3.97,74.81,0.5008,0.3337,48.0,947,100.21,115.85,221.47,1.78,8.63

@@ -1,0 +1,22 @@
+[
+  { "id": "sst2-01", "text": "This movie was absolutely wonderful, full of warmth and humor.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-02", "text": "A breathtaking masterpiece that will resonate with audiences for decades.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-03", "text": "The performances were stellar and the visual effects were truly dazzling.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-04", "text": "An inspiring, deeply touching story told with elegance and grace.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-05", "text": "Brilliant direction and an intelligent screenplay make this a triumph.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-06", "text": "An exceptionally charming romantic comedy with endless wit and charisma.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-07", "text": "The film delivers thrilling action sequences and genuine emotional depth.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-08", "text": "A delightfully inventive and hilarious journey that never loses its momentum.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-09", "text": "Terrific soundtrack, superb cinematography, and unforgettable dialogue.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-10", "text": "One of the most satisfying cinematic experiences of the year.", "label": "POSITIVE", "ground_truth": 1 },
+  { "id": "sst2-11", "text": "A completely boring, dreary film with terrible dialogue and wooden acting.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-12", "text": "Painfully slow, incoherent, and a total waste of two hours.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-13", "text": "The plot was an unmitigated disaster and the acting was atrocious.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-14", "text": "An utterly dreadful and pretentious mess from start to finish.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-15", "text": "Flat, uninspired direction with characters you cannot bring yourself to care about.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-16", "text": "Cheap jokes, lazy editing, and embarrassing performances ruin the entire premise.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-17", "text": "The movie fails on nearly every level, collapsing under its own hollow cliches.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-18", "text": "An unwatchable trainwreck devoid of any creative originality or soul.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-19", "text": "Extremely disappointing and frustratingly shallow from beginning to end.", "label": "NEGATIVE", "ground_truth": 0 },
+  { "id": "sst2-20", "text": "Lacks humor, lacks suspense, and leaves the audience thoroughly exhausted.", "label": "NEGATIVE", "ground_truth": 0 }
+]

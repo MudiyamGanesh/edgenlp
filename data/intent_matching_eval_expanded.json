@@ -1,0 +1,722 @@
+[
+  {
+    "id": "val-movie-01",
+    "split": "validation",
+    "text": "Can I reserve two seats for the evening screening of the new sci-fi film?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-movie-02",
+    "split": "validation",
+    "text": "What time does the cinema start playing the Saturday matinee?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-movie-03",
+    "split": "validation",
+    "text": "Are there front row seats available for the 3D premiere tonight?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-movie-04",
+    "split": "validation",
+    "text": "I would like to buy a student ticket for the documentary showing at 6 PM.",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "val-travel-01",
+    "split": "validation",
+    "text": "Is flight AA402 from Chicago to Miami on schedule today?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-travel-02",
+    "split": "validation",
+    "text": "Are there any affordable hotel rooms available near downtown Seattle?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-travel-03",
+    "split": "validation",
+    "text": "What is the fastest train route from Tokyo to Kyoto tomorrow morning?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-travel-04",
+    "split": "validation",
+    "text": "Do I need an international transit visa for a layover in Frankfurt?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "val-sec-01",
+    "split": "validation",
+    "text": "I lost my phone and someone may have accessed my mobile banking.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-sec-02",
+    "split": "validation",
+    "text": "Please block my debit card immediately because of an unauthorized transaction.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-sec-03",
+    "split": "validation",
+    "text": "I received an alert that my account was logged in from an unfamiliar country.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-sec-04",
+    "split": "validation",
+    "text": "How can I enable two-factor authentication to secure my profile?",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "val-ref-01",
+    "split": "validation",
+    "text": "I was charged twice for my subscription and I want my money refunded.",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-ref-02",
+    "split": "validation",
+    "text": "How do I return a damaged jacket and receive reimbursement?",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-ref-03",
+    "split": "validation",
+    "text": "The service I paid for was never delivered, please process a full refund.",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-ref-04",
+    "split": "validation",
+    "text": "Where do I submit a formal chargeback request for a defective product?",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "val-store-01",
+    "split": "validation",
+    "text": "What time does your supermarket close on Sunday evenings?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-store-02",
+    "split": "validation",
+    "text": "Is your downtown retail branch open on Memorial Day?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-store-03",
+    "split": "validation",
+    "text": "What are the holiday opening hours for the customer pickup center?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-store-04",
+    "split": "validation",
+    "text": "Are you open 24 hours during the holiday shopping weekend?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "val-tech-01",
+    "split": "validation",
+    "text": "My desktop application keeps freezing with error code 0x80040154.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-tech-02",
+    "split": "validation",
+    "text": "The latest software patch caused my display driver to crash repeatedly.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-tech-03",
+    "split": "validation",
+    "text": "I cannot connect to the local database server after updating Windows.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-tech-04",
+    "split": "validation",
+    "text": "My wireless network adapter stops responding every ten minutes.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "val-bill-01",
+    "split": "validation",
+    "text": "Why was my monthly bill higher than the agreed promotional rate?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-bill-02",
+    "split": "validation",
+    "text": "Where can I download the PDF tax receipt for last month's statement?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-bill-03",
+    "split": "validation",
+    "text": "I need to update the expiration date on my autopay credit card.",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-bill-04",
+    "split": "validation",
+    "text": "Can you explain the breakdown of recurring subscription charges on my account?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "val-rest-01",
+    "split": "validation",
+    "text": "I would like to book a table for four people this Friday at 7:30 PM.",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-rest-02",
+    "split": "validation",
+    "text": "Do you have gluten-free and vegan dinner options available on the menu?",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-rest-03",
+    "split": "validation",
+    "text": "Can we reserve outdoor patio seating for an anniversary dinner?",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-rest-04",
+    "split": "validation",
+    "text": "Please move our existing dinner booking from 6 PM to 8 PM tonight.",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "val-pkg-01",
+    "split": "validation",
+    "text": "Where is my parcel right now? The tracking number is 9400100020.",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-pkg-02",
+    "split": "validation",
+    "text": "The courier marked my delivery as completed but I never received the box.",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-pkg-03",
+    "split": "validation",
+    "text": "Can I redirect my incoming package to a nearby pickup locker?",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-pkg-04",
+    "split": "validation",
+    "text": "When is the estimated delivery date for my express ground shipment?",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "val-app-01",
+    "split": "validation",
+    "text": "I need to schedule an annual routine dental cleaning for next Tuesday.",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-app-02",
+    "split": "validation",
+    "text": "Can I reschedule my dermatologist consultation to next Thursday afternoon?",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-app-03",
+    "split": "validation",
+    "text": "Do you have any open morning appointment slots with Dr. Evans this week?",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-app-04",
+    "split": "validation",
+    "text": "Please cancel my therapy appointment scheduled for tomorrow morning.",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "val-oos-01",
+    "split": "validation",
+    "text": "What is the boiling point of liquid nitrogen at sea level?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-02",
+    "split": "validation",
+    "text": "Can you give me a simple recipe for banana bread with walnuts?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-03",
+    "split": "validation",
+    "text": "Solve the quadratic equation x squared minus four equals zero.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-04",
+    "split": "validation",
+    "text": "Tell me a humorous joke about computer programmers and coffee.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-05",
+    "split": "validation",
+    "text": "Who won the FIFA World Cup final in nineteen ninety eight?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-06",
+    "split": "validation",
+    "text": "How many moons does the planet Jupiter currently have in orbit?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-07",
+    "split": "validation",
+    "text": "Write a short poem about autumn leaves blowing in the wind.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-08",
+    "split": "validation",
+    "text": "What causes the aurora borealis to appear in northern skies?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-09",
+    "split": "validation",
+    "text": "Explain the concept of quantum entanglement in simple terms.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-10",
+    "split": "validation",
+    "text": "How often should I water a fiddle leaf fig indoor plant?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-11",
+    "split": "validation",
+    "text": "What are the rules of the offside penalty in professional hockey?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-12",
+    "split": "validation",
+    "text": "Who wrote the novel Pride and Prejudice in the nineteenth century?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-13",
+    "split": "validation",
+    "text": "What is the chemical composition of ordinary table sugar?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-14",
+    "split": "validation",
+    "text": "Which country has the longest coastline in the world?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-15",
+    "split": "validation",
+    "text": "How do photosynthesis and cellular respiration differ in plants?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-16",
+    "split": "validation",
+    "text": "Translate the phrase good morning into classical Latin.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-17",
+    "split": "validation",
+    "text": "What is the speed of sound traveling through room temperature air?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-18",
+    "split": "validation",
+    "text": "What are the primary differences between deductive and inductive logic?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-19",
+    "split": "validation",
+    "text": "How do seismologists calculate the epicenter of an earthquake?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "val-oos-20",
+    "split": "validation",
+    "text": "Can you recommend five classic jazz albums from the nineteen fifties?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-movie-01",
+    "split": "test",
+    "text": "I want to purchase three tickets for the IMAX screening tonight.",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "test-movie-02",
+    "split": "test",
+    "text": "Show me available showtimes for the animated feature this afternoon.",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "test-movie-03",
+    "split": "test",
+    "text": "Can I pick VIP balcony seats for the late night film showing?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "test-movie-04",
+    "split": "test",
+    "text": "Is there a discount code available for senior movie admission tickets?",
+    "expected_intent": "movie_ticket"
+  },
+  {
+    "id": "test-travel-01",
+    "split": "test",
+    "text": "What is the high-speed rail timetable from Paris to Lyon?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "test-travel-02",
+    "split": "test",
+    "text": "Can you check my international flight booking confirmation code?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "test-travel-03",
+    "split": "test",
+    "text": "What are the top historical landmarks to visit in Rome in three days?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "test-travel-04",
+    "split": "test",
+    "text": "Does the airport shuttle run from Terminal 2 to the hotel zone?",
+    "expected_intent": "travel_info"
+  },
+  {
+    "id": "test-sec-01",
+    "split": "test",
+    "text": "There is a suspicious sign-in attempt from an unknown IP address on my profile.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "test-sec-02",
+    "split": "test",
+    "text": "Lock all access to my account right away because someone stole my credentials.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "test-sec-03",
+    "split": "test",
+    "text": "I suspect my email has been compromised and need to force a password reset.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "test-sec-04",
+    "split": "test",
+    "text": "My wallet was stolen with my credit cards inside, please freeze them now.",
+    "expected_intent": "security_concern"
+  },
+  {
+    "id": "test-ref-01",
+    "split": "test",
+    "text": "The item I received was broken and I need a complete refund.",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "test-ref-02",
+    "split": "test",
+    "text": "Cancel my order and return the funds directly to my checking account.",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "test-ref-03",
+    "split": "test",
+    "text": "I was billed for an annual plan after cancelling during the trial period.",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "test-ref-04",
+    "split": "test",
+    "text": "What is the return policy window to receive money back on electronics?",
+    "expected_intent": "refund_request"
+  },
+  {
+    "id": "test-store-01",
+    "split": "test",
+    "text": "Are you open for customer visits on national holidays?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "test-store-02",
+    "split": "test",
+    "text": "When does the customer service desk open tomorrow morning?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "test-store-03",
+    "split": "test",
+    "text": "What time do doors close at your uptown flagship location on Fridays?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "test-store-04",
+    "split": "test",
+    "text": "Is the drive-through pharmacy open during evening hours?",
+    "expected_intent": "store_hours"
+  },
+  {
+    "id": "test-tech-01",
+    "split": "test",
+    "text": "The mobile app keeps crashing immediately after the splash screen loads.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "test-tech-02",
+    "split": "test",
+    "text": "How do I fix a blue screen error mentioning memory management on boot?",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "test-tech-03",
+    "split": "test",
+    "text": "My bluetooth headset connects to the laptop but no audio plays.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "test-tech-04",
+    "split": "test",
+    "text": "The system reports a fatal socket timeout error when sending data.",
+    "expected_intent": "technical_support"
+  },
+  {
+    "id": "test-bill-01",
+    "split": "test",
+    "text": "There is an unfamiliar twenty dollar service fee on my monthly invoice.",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "test-bill-02",
+    "split": "test",
+    "text": "Can I split my outstanding balance across two different credit cards?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "test-bill-03",
+    "split": "test",
+    "text": "Where can I view past payment transactions and billing statements online?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "test-bill-04",
+    "split": "test",
+    "text": "How do I change my billing cycle from annual to quarterly payments?",
+    "expected_intent": "billing_inquiry"
+  },
+  {
+    "id": "test-rest-01",
+    "split": "test",
+    "text": "Can I reserve a private dining room for a party of eight on Saturday?",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "test-rest-02",
+    "split": "test",
+    "text": "Do you accept walk-in guests or are dinner reservations strictly required?",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "test-rest-03",
+    "split": "test",
+    "text": "We need a quiet corner table reserved for two guests at 7:00 PM.",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "test-rest-04",
+    "split": "test",
+    "text": "Please confirm whether the tasting menu can accommodate a severe nut allergy.",
+    "expected_intent": "restaurant_reservation"
+  },
+  {
+    "id": "test-pkg-01",
+    "split": "test",
+    "text": "Can you provide the current GPS location scan for package 1Z99999999?",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "test-pkg-02",
+    "split": "test",
+    "text": "My parcel delivery status says in transit for the past four days.",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "test-pkg-03",
+    "split": "test",
+    "text": "How can I request that the mail carrier hold my package at the post office?",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "test-pkg-04",
+    "split": "test",
+    "text": "The courier delivered my package to the wrong apartment building address.",
+    "expected_intent": "package_tracking"
+  },
+  {
+    "id": "test-app-01",
+    "split": "test",
+    "text": "I would like to book a comprehensive eye examination for Friday morning.",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "test-app-02",
+    "split": "test",
+    "text": "Can I move my automotive maintenance service appointment to next Monday?",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "test-app-03",
+    "split": "test",
+    "text": "Is there any availability for an urgent physical therapy consultation today?",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "test-app-04",
+    "split": "test",
+    "text": "Please confirm my scheduled haircut appointment for Saturday at 3 PM.",
+    "expected_intent": "appointment_scheduling"
+  },
+  {
+    "id": "test-oos-01",
+    "split": "test",
+    "text": "How many light years away is the Andromeda galaxy from our solar system?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-02",
+    "split": "test",
+    "text": "Write a short haiku about spring cherry blossoms in Kyoto gardens.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-03",
+    "split": "test",
+    "text": "What are the standard rules of chess regarding the en passant pawn capture?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-04",
+    "split": "test",
+    "text": "Explain the biological difference between mitosis and meiosis division.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-05",
+    "split": "test",
+    "text": "What was the historical origin and date of the first Olympic games?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-06",
+    "split": "test",
+    "text": "How do solar panels convert sunlight into usable alternating current?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-07",
+    "split": "test",
+    "text": "Who composed the musical soundtrack for the film Interstellar?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-08",
+    "split": "test",
+    "text": "What is the average lifespan of a wild sea turtle in the Pacific?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-09",
+    "split": "test",
+    "text": "Explain how Dijkstra's algorithm finds the shortest path in a graph.",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-10",
+    "split": "test",
+    "text": "What ingredients do I need to make authentic Neapolitan pizza dough?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-11",
+    "split": "test",
+    "text": "Which chemical element has the highest electrical conductivity at room temperature?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-12",
+    "split": "test",
+    "text": "What was the significance of the Rosetta Stone in deciphering hieroglyphs?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-13",
+    "split": "test",
+    "text": "How does aerodynamic lift generate upward force on commercial aircraft wings?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-14",
+    "split": "test",
+    "text": "Can you summarize the plot of Shakespeare's tragedy Hamlet?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-15",
+    "split": "test",
+    "text": "What is the difference between supervised and unsupervised machine learning?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-16",
+    "split": "test",
+    "text": "How do ocean tides respond to the gravitational pull of the moon?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-17",
+    "split": "test",
+    "text": "What are the health benefits of drinking green tea every morning?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-18",
+    "split": "test",
+    "text": "How does the James Webb Space Telescope capture infrared deep field images?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-19",
+    "split": "test",
+    "text": "What is the historical timeline of the fall of the Western Roman Empire?",
+    "expected_intent": "__unmatched__"
+  },
+  {
+    "id": "test-oos-20",
+    "split": "test",
+    "text": "Can you explain how blockchain proof of work consensus operates?",
+    "expected_intent": "__unmatched__"
+  }
+]

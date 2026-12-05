@@ -1,0 +1,246 @@
+{
+  "experiment_id": "EXP-REQ-03",
+  "title": "EdgeNLP Memory Profiling (Process RSS vs Python Traced Heap vs Artifact Size)",
+  "timestamp_utc": "2026-10-15T01:01:32.257196+00:00",
+  "hardware_metadata": {
+    "os": "Windows 10 Build 26200",
+    "python_version": "3.14.0",
+    "total_system_ram_gb": 15.74,
+    "available_system_ram_gb": 4.85,
+    "cpu_physical_cores": 4,
+    "cpu_logical_cores": 8
+  },
+  "methodology": {
+    "units": "Megabytes (MiB, 1024 * 1024 bytes)",
+    "rss_tool": "psutil.Process().memory_info().rss",
+    "python_heap_tool": "tracemalloc.get_traced_memory()",
+    "isolation_protocol": "Isolated process state, forced garbage collection between model loads",
+    "distinction_note": "tracemalloc tracks ONLY Python runtime allocations (interpreter objects, AST, dicts). Process RSS captures native C++ ONNX Runtime engine allocations, memory-mapped weights, and thread stacks."
+  },
+  "variants": [
+    {
+      "status": "PASS",
+      "variant_name": "Teacher DistilBERT FP32",
+      "model_type": "Teacher Baseline",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilbert--distilbert-base-uncased-finetuned-sst-2-english\\model_fp32.onnx",
+      "disk_size_mb": 255.55,
+      "load_time_ms": 738.9,
+      "memory_metrics": {
+        "unit": "MB (binary megabytes, 1024 * 1024 bytes)",
+        "process_rss_before_load_mb": 426.4,
+        "process_rss_post_load_mb": 691.89,
+        "process_rss_load_delta_mb": 265.49,
+        "process_rss_workload_peak_mb": 715.84,
+        "process_rss_workload_delta_mb": 23.95,
+        "process_rss_total_delta_mb": 289.44,
+        "python_traced_heap_peak_mb": 0.46,
+        "python_traced_heap_current_mb": 0.45,
+        "python_traced_load_delta_mb": 0.004
+      },
+      "workload_benchmark": {
+        "repetitions": 25,
+        "samples_per_rep": 4,
+        "total_inferences": 100,
+        "median_latency_ms": 154.08,
+        "p95_latency_ms": 215.54
+      },
+      "top_python_allocations": [
+        "File \"<frozen importlib._bootstrap_external>\", line 514 (129.1 KB)",
+        "File \"<frozen abc>\", line 123 (22.1 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 711 (21.9 KB)"
+      ]
+    },
+    {
+      "status": "PASS",
+      "variant_name": "Teacher DistilBERT Dynamic INT8",
+      "model_type": "Quantized Teacher",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilbert--distilbert-base-uncased-finetuned-sst-2-english\\model_int8.onnx",
+      "disk_size_mb": 64.27,
+      "load_time_ms": 335.7,
+      "memory_metrics": {
+        "unit": "MB (binary megabytes, 1024 * 1024 bytes)",
+        "process_rss_before_load_mb": 447.68,
+        "process_rss_post_load_mb": 517.66,
+        "process_rss_load_delta_mb": 69.98,
+        "process_rss_workload_peak_mb": 532.44,
+        "process_rss_workload_delta_mb": 14.78,
+        "process_rss_total_delta_mb": 84.76,
+        "python_traced_heap_peak_mb": 0.083,
+        "python_traced_heap_current_mb": 0.073,
+        "python_traced_load_delta_mb": 0.003
+      },
+      "workload_benchmark": {
+        "repetitions": 25,
+        "samples_per_rep": 4,
+        "total_inferences": 100,
+        "median_latency_ms": 77.4,
+        "p95_latency_ms": 117.76
+      },
+      "top_python_allocations": [
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 711 (21.9 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\psutil\\_pswindows.py\", line 666 (9.1 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 723 (6.7 KB)"
+      ]
+    },
+    {
+      "status": "PASS",
+      "variant_name": "Teacher DistilBERT Static INT8 (QDQ)",
+      "model_type": "Static Quantized Teacher",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilbert--distilbert-base-uncased-finetuned-sst-2-english\\model_static_int8.onnx",
+      "disk_size_mb": 64.37,
+      "load_time_ms": 596.8,
+      "memory_metrics": {
+        "unit": "MB (binary megabytes, 1024 * 1024 bytes)",
+        "process_rss_before_load_mb": 446.99,
+        "process_rss_post_load_mb": 527.14,
+        "process_rss_load_delta_mb": 80.15,
+        "process_rss_workload_peak_mb": 541.71,
+        "process_rss_workload_delta_mb": 14.57,
+        "process_rss_total_delta_mb": 94.72,
+        "python_traced_heap_peak_mb": 0.082,
+        "python_traced_heap_current_mb": 0.072,
+        "python_traced_load_delta_mb": 0.003
+      },
+      "workload_benchmark": {
+        "repetitions": 25,
+        "samples_per_rep": 4,
+        "total_inferences": 100,
+        "median_latency_ms": 87.41,
+        "p95_latency_ms": 136.35
+      },
+      "top_python_allocations": [
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 711 (21.9 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\psutil\\_pswindows.py\", line 666 (9.1 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 723 (6.7 KB)"
+      ]
+    },
+    {
+      "status": "PASS",
+      "variant_name": "Pruned DistilBERT FP32 (30% Sparsity)",
+      "model_type": "Magnitude Pruned",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\pruned\\sparsity_30\\model_pruned_fp32.onnx",
+      "disk_size_mb": 255.55,
+      "load_time_ms": 657.8,
+      "memory_metrics": {
+        "unit": "MB (binary megabytes, 1024 * 1024 bytes)",
+        "process_rss_before_load_mb": 449.9,
+        "process_rss_post_load_mb": 706.66,
+        "process_rss_load_delta_mb": 256.76,
+        "process_rss_workload_peak_mb": 722.84,
+        "process_rss_workload_delta_mb": 16.18,
+        "process_rss_total_delta_mb": 272.94,
+        "python_traced_heap_peak_mb": 0.081,
+        "python_traced_heap_current_mb": 0.071,
+        "python_traced_load_delta_mb": 0.004
+      },
+      "workload_benchmark": {
+        "repetitions": 25,
+        "samples_per_rep": 4,
+        "total_inferences": 100,
+        "median_latency_ms": 185.33,
+        "p95_latency_ms": 323.5
+      },
+      "top_python_allocations": [
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 711 (21.9 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\psutil\\_pswindows.py\", line 666 (9.1 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 723 (6.7 KB)"
+      ]
+    },
+    {
+      "status": "PASS",
+      "variant_name": "Pruned DistilBERT Dynamic INT8",
+      "model_type": "Pruned + Quantized",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\pruned\\sparsity_30\\model_pruned_int8.onnx",
+      "disk_size_mb": 64.47,
+      "load_time_ms": 475.3,
+      "memory_metrics": {
+        "unit": "MB (binary megabytes, 1024 * 1024 bytes)",
+        "process_rss_before_load_mb": 452.85,
+        "process_rss_post_load_mb": 525.8,
+        "process_rss_load_delta_mb": 72.95,
+        "process_rss_workload_peak_mb": 541.18,
+        "process_rss_workload_delta_mb": 15.38,
+        "process_rss_total_delta_mb": 88.33,
+        "python_traced_heap_peak_mb": 0.082,
+        "python_traced_heap_current_mb": 0.072,
+        "python_traced_load_delta_mb": 0.003
+      },
+      "workload_benchmark": {
+        "repetitions": 25,
+        "samples_per_rep": 4,
+        "total_inferences": 100,
+        "median_latency_ms": 69.5,
+        "p95_latency_ms": 122.92
+      },
+      "top_python_allocations": [
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 711 (21.9 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\psutil\\_pswindows.py\", line 666 (9.1 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 723 (6.7 KB)"
+      ]
+    },
+    {
+      "status": "PASS",
+      "variant_name": "Distilled Student BERT-Tiny FP32",
+      "model_type": "Distilled Student",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilled\\student_fp32.onnx",
+      "disk_size_mb": 16.79,
+      "load_time_ms": 124.7,
+      "memory_metrics": {
+        "unit": "MB (binary megabytes, 1024 * 1024 bytes)",
+        "process_rss_before_load_mb": 450.8,
+        "process_rss_post_load_mb": 469.39,
+        "process_rss_load_delta_mb": 18.59,
+        "process_rss_workload_peak_mb": 475.8,
+        "process_rss_workload_delta_mb": 6.41,
+        "process_rss_total_delta_mb": 25.0,
+        "python_traced_heap_peak_mb": 0.081,
+        "python_traced_heap_current_mb": 0.071,
+        "python_traced_load_delta_mb": 0.003
+      },
+      "workload_benchmark": {
+        "repetitions": 25,
+        "samples_per_rep": 4,
+        "total_inferences": 100,
+        "median_latency_ms": 3.16,
+        "p95_latency_ms": 23.49
+      },
+      "top_python_allocations": [
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 711 (21.9 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\psutil\\_pswindows.py\", line 666 (9.1 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 723 (6.7 KB)"
+      ]
+    },
+    {
+      "status": "PASS",
+      "variant_name": "Distilled Student BERT-Tiny Dynamic INT8",
+      "model_type": "Distilled + Quantized",
+      "artifact_path": "D:\\ganesh-wrkspc\\EdgeNLP\\backend\\models\\distilled\\student_int8.onnx",
+      "disk_size_mb": 4.3,
+      "load_time_ms": 245.0,
+      "memory_metrics": {
+        "unit": "MB (binary megabytes, 1024 * 1024 bytes)",
+        "process_rss_before_load_mb": 455.04,
+        "process_rss_post_load_mb": 459.02,
+        "process_rss_load_delta_mb": 3.98,
+        "process_rss_workload_peak_mb": 465.27,
+        "process_rss_workload_delta_mb": 6.25,
+        "process_rss_total_delta_mb": 10.23,
+        "python_traced_heap_peak_mb": 0.078,
+        "python_traced_heap_current_mb": 0.068,
+        "python_traced_load_delta_mb": 0.003
+      },
+      "workload_benchmark": {
+        "repetitions": 25,
+        "samples_per_rep": 4,
+        "total_inferences": 100,
+        "median_latency_ms": 2.78,
+        "p95_latency_ms": 9.46
+      },
+      "top_python_allocations": [
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 711 (21.9 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\psutil\\_pswindows.py\", line 666 (9.1 KB)",
+        "File \"D:\\ganesh-wrkspc\\EdgeNLP\\venv\\Lib\\site-packages\\transformers\\tokenization_utils_base.py\", line 723 (6.7 KB)"
+      ]
+    }
+  ]
+}

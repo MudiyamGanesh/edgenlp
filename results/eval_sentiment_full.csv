@@ -1,0 +1,7 @@
+variant_id,name,parameters,size_mb,accuracy,ci_95_low,ci_95_high,macro_f1,prec_neg,rec_neg,f1_neg,prec_pos,rec_pos,f1_pos,median_latency_ms,p95_latency_ms,tokenization_median_ms
+teacher_fp32,DistilBERT SST-2 Teacher (FP32),66955010,255.55,0.9231,0.91,0.9345,0.9231,0.9416,0.9024,0.9216,0.906,0.9439,0.9246,29.95,69.98,0.87
+teacher_int8,DistilBERT SST-2 Teacher (Dynamic INT8),66955010,64.27,0.9209,0.9076,0.9324,0.9209,0.9315,0.909,0.9201,0.9108,0.9329,0.9217,7.59,17.02,0.45
+pruned_fp32,DistilBERT SST-2 Pruned 30% (FP32),66955010,255.55,0.9209,0.9076,0.9324,0.9209,0.9295,0.9112,0.9203,0.9126,0.9307,0.9216,16.36,43.0,0.46
+pruned_int8,DistilBERT SST-2 Pruned 30% (Dynamic INT8),66955010,64.47,0.9182,0.9047,0.9299,0.9182,0.9215,0.9145,0.918,0.9148,0.9219,0.9184,7.66,13.8,0.44
+student_fp32,BERT-Tiny SST-2 Distilled Student (FP32),4386178,16.79,0.7518,0.7314,0.7711,0.751,0.784,0.6963,0.7375,0.726,0.8075,0.7646,0.77,1.51,0.31
+student_int8,BERT-Tiny SST-2 Distilled Student (Dynamic INT8),4386178,4.3,0.7507,0.7303,0.77,0.7498,0.787,0.6886,0.7345,0.7224,0.813,0.765,0.75,1.74,0.32

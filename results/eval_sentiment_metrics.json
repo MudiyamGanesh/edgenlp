@@ -1,0 +1,150 @@
+{
+  "experiment_id": "EXP-REQ-01",
+  "sample_count": 1821,
+  "variants": {
+    "teacher_fp32": {
+      "name": "DistilBERT SST-2 Teacher (FP32)",
+      "parameters": 66955010,
+      "size_mb": 255.55,
+      "accuracy": 0.9231,
+      "accuracy_95_ci": [
+        0.91,
+        0.9345
+      ],
+      "macro_f1": 0.9231,
+      "confusion_matrix": [
+        [
+          823,
+          89
+        ],
+        [
+          51,
+          858
+        ]
+      ],
+      "median_latency_ms": 29.95,
+      "p95_latency_ms": 69.98
+    },
+    "teacher_int8": {
+      "name": "DistilBERT SST-2 Teacher (Dynamic INT8)",
+      "parameters": 66955010,
+      "size_mb": 64.27,
+      "accuracy": 0.9209,
+      "accuracy_95_ci": [
+        0.9076,
+        0.9324
+      ],
+      "macro_f1": 0.9209,
+      "confusion_matrix": [
+        [
+          829,
+          83
+        ],
+        [
+          61,
+          848
+        ]
+      ],
+      "median_latency_ms": 7.59,
+      "p95_latency_ms": 17.02
+    },
+    "pruned_fp32": {
+      "name": "DistilBERT SST-2 Pruned 30% (FP32)",
+      "parameters": 66955010,
+      "size_mb": 255.55,
+      "accuracy": 0.9209,
+      "accuracy_95_ci": [
+        0.9076,
+        0.9324
+      ],
+      "macro_f1": 0.9209,
+      "confusion_matrix": [
+        [
+          831,
+          81
+        ],
+        [
+          63,
+          846
+        ]
+      ],
+      "median_latency_ms": 16.36,
+      "p95_latency_ms": 43.0
+    },
+    "pruned_int8": {
+      "name": "DistilBERT SST-2 Pruned 30% (Dynamic INT8)",
+      "parameters": 66955010,
+      "size_mb": 64.47,
+      "accuracy": 0.9182,
+      "accuracy_95_ci": [
+        0.9047,
+        0.9299
+      ],
+      "macro_f1": 0.9182,
+      "confusion_matrix": [
+        [
+          834,
+          78
+        ],
+        [
+          71,
+          838
+        ]
+      ],
+      "median_latency_ms": 7.66,
+      "p95_latency_ms": 13.8
+    },
+    "student_fp32": {
+      "name": "BERT-Tiny SST-2 Distilled Student (FP32)",
+      "parameters": 4386178,
+      "size_mb": 16.79,
+      "accuracy": 0.7518,
+      "accuracy_95_ci": [
+        0.7314,
+        0.7711
+      ],
+      "macro_f1": 0.751,
+      "confusion_matrix": [
+        [
+          635,
+          277
+        ],
+        [
+          175,
+          734
+        ]
+      ],
+      "median_latency_ms": 0.77,
+      "p95_latency_ms": 1.51
+    },
+    "student_int8": {
+      "name": "BERT-Tiny SST-2 Distilled Student (Dynamic INT8)",
+      "parameters": 4386178,
+      "size_mb": 4.3,
+      "accuracy": 0.7507,
+      "accuracy_95_ci": [
+        0.7303,
+        0.77
+      ],
+      "macro_f1": 0.7498,
+      "confusion_matrix": [
+        [
+          628,
+          284
+        ],
+        [
+          170,
+          739
+        ]
+      ],
+      "median_latency_ms": 0.75,
+      "p95_latency_ms": 1.74
+    }
+  },
+  "paired_agreement_pct": {
+    "teacher_fp32_vs_int8": 97.8,
+    "pruned_fp32_vs_int8": 98.85,
+    "student_fp32_vs_int8": 98.79,
+    "teacher_fp32_vs_student_int8": 75.51
+  }
+}

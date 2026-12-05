@@ -1,0 +1,13 @@
+.git
+.env
+.pytest_cache
+**/__pycache__
+**/*.pyc
+**/*.pyo
+venv
+frontend
+android
+embedded
+backend/models
+edgenlp-logo.png
+README.md

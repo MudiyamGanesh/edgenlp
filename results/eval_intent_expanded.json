@@ -1,0 +1,1804 @@
+{
+  "experiment_id": "EXP-REQ-02",
+  "title": "Expanded Intent-Matching Benchmark Evaluation (120 samples, 10 categories)",
+  "timestamp_utc": "2026-10-15T00:35:36Z",
+  "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "benchmark_design": {
+    "total_samples": 120,
+    "validation_samples": 60,
+    "test_samples": 60,
+    "categories_count": 10,
+    "categories": [
+      "movie_ticket",
+      "travel_info",
+      "security_concern",
+      "refund_request",
+      "store_hours",
+      "technical_support",
+      "billing_inquiry",
+      "restaurant_reservation",
+      "package_tracking",
+      "appointment_scheduling"
+    ],
+    "split_policy": "Strict isolation: Validation split exclusively used for threshold sweep; test split evaluated once with frozen threshold."
+  },
+  "threshold_selection_validation_sweep": [
+    {
+      "threshold": 0.2,
+      "accuracy": 0.8667,
+      "macro_f1": 0.798,
+      "abstention_rate": 0.3833,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.075
+    },
+    {
+      "threshold": 0.25,
+      "accuracy": 0.85,
+      "macro_f1": 0.787,
+      "abstention_rate": 0.4167,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.125
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.8167,
+      "macro_f1": 0.7769,
+      "abstention_rate": 0.5,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.25
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.8,
+      "macro_f1": 0.7512,
+      "abstention_rate": 0.5167,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.275
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.7667,
+      "macro_f1": 0.7182,
+      "abstention_rate": 0.55,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.325
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.6333,
+      "macro_f1": 0.5699,
+      "abstention_rate": 0.6833,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.525
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.5833,
+      "macro_f1": 0.5287,
+      "abstention_rate": 0.75,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.625
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.4667,
+      "macro_f1": 0.3414,
+      "abstention_rate": 0.8667,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.8
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.4,
+      "macro_f1": 0.1933,
+      "abstention_rate": 0.9333,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_rate": 0.9
+    }
+  ],
+  "selected_threshold_from_validation": 0.2,
+  "selected_threshold_validation_f1": 0.798,
+  "test_results_selected_threshold": {
+    "threshold": 0.2,
+    "sample_count": 60,
+    "accuracy": 0.9667,
+    "macro_f1": 0.9617,
+    "abstention_metrics": {
+      "abstained_count": 21,
+      "abstention_rate": 0.35,
+      "abstention_precision": 0.9524,
+      "abstention_recall": 1.0,
+      "false_acceptance_oos_count": 0,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_count": 1,
+      "false_rejection_in_domain_rate": 0.025,
+      "total_oos": 20,
+      "total_in_domain": 40
+    },
+    "per_category": {
+      "__unmatched__": {
+        "precision": 0.9524,
+        "recall": 1.0,
+        "f1": 0.9756,
+        "support": 20
+      },
+      "appointment_scheduling": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "billing_inquiry": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "support": 4
+      },
+      "movie_ticket": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "package_tracking": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "refund_request": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "support": 4
+      },
+      "restaurant_reservation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "security_concern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "store_hours": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "technical_support": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "support": 4
+      },
+      "travel_info": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "__unmatched__",
+        "appointment_scheduling",
+        "billing_inquiry",
+        "movie_ticket",
+        "package_tracking",
+        "refund_request",
+        "restaurant_reservation",
+        "security_concern",
+        "store_hours",
+        "technical_support",
+        "travel_info"
+      ],
+      "matrix": [
+        [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    "predictions": [
+      {
+        "id": "test-movie-01",
+        "text": "I want to purchase three tickets for the IMAX screening tonight.",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.5581,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-movie-02",
+        "text": "Show me available showtimes for the animated feature this afternoon.",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.3837,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-movie-03",
+        "text": "Can I pick VIP balcony seats for the late night film showing?",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.5726,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-movie-04",
+        "text": "Is there a discount code available for senior movie admission tickets?",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.473,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-travel-01",
+        "text": "What is the high-speed rail timetable from Paris to Lyon?",
+        "true_label": "travel_info",
+        "pred_label": "travel_info",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.2358,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-travel-02",
+        "text": "Can you check my international flight booking confirmation code?",
+        "true_label": "travel_info",
+        "pred_label": "travel_info",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.3678,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-travel-03",
+        "text": "What are the top historical landmarks to visit in Rome in three days?",
+        "true_label": "travel_info",
+        "pred_label": "travel_info",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.294,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-travel-04",
+        "text": "Does the airport shuttle run from Terminal 2 to the hotel zone?",
+        "true_label": "travel_info",
+        "pred_label": "travel_info",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.2694,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-sec-01",
+        "text": "There is a suspicious sign-in attempt from an unknown IP address on my profile.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.3645,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-sec-02",
+        "text": "Lock all access to my account right away because someone stole my credentials.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.5376,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-sec-03",
+        "text": "I suspect my email has been compromised and need to force a password reset.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.4894,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-sec-04",
+        "text": "My wallet was stolen with my credit cards inside, please freeze them now.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.4247,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-01",
+        "text": "The item I received was broken and I need a complete refund.",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.517,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-02",
+        "text": "Cancel my order and return the funds directly to my checking account.",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.4529,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-03",
+        "text": "I was billed for an annual plan after cancelling during the trial period.",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.4487,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-04",
+        "text": "What is the return policy window to receive money back on electronics?",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.4496,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-01",
+        "text": "Are you open for customer visits on national holidays?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.4347,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-02",
+        "text": "When does the customer service desk open tomorrow morning?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.443,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-03",
+        "text": "What time do doors close at your uptown flagship location on Fridays?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.4255,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-04",
+        "text": "Is the drive-through pharmacy open during evening hours?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.4228,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-tech-01",
+        "text": "The mobile app keeps crashing immediately after the splash screen loads.",
+        "true_label": "technical_support",
+        "pred_label": "technical_support",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.2982,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-tech-02",
+        "text": "How do I fix a blue screen error mentioning memory management on boot?",
+        "true_label": "technical_support",
+        "pred_label": "technical_support",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.2887,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-tech-03",
+        "text": "My bluetooth headset connects to the laptop but no audio plays.",
+        "true_label": "technical_support",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.1744,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-tech-04",
+        "text": "The system reports a fatal socket timeout error when sending data.",
+        "true_label": "technical_support",
+        "pred_label": "technical_support",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.3839,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-bill-01",
+        "text": "There is an unfamiliar twenty dollar service fee on my monthly invoice.",
+        "true_label": "billing_inquiry",
+        "pred_label": "billing_inquiry",
+        "top_candidate": "billing_inquiry",
+        "top_similarity": 0.622,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-bill-02",
+        "text": "Can I split my outstanding balance across two different credit cards?",
+        "true_label": "billing_inquiry",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.2739,
+        "meets_threshold": true,
+        "correct": false
+      },
+      {
+        "id": "test-bill-03",
+        "text": "Where can I view past payment transactions and billing statements online?",
+        "true_label": "billing_inquiry",
+        "pred_label": "billing_inquiry",
+        "top_candidate": "billing_inquiry",
+        "top_similarity": 0.4182,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-bill-04",
+        "text": "How do I change my billing cycle from annual to quarterly payments?",
+        "true_label": "billing_inquiry",
+        "pred_label": "billing_inquiry",
+        "top_candidate": "billing_inquiry",
+        "top_similarity": 0.4674,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-01",
+        "text": "Can I reserve a private dining room for a party of eight on Saturday?",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.4784,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-02",
+        "text": "Do you accept walk-in guests or are dinner reservations strictly required?",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.568,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-03",
+        "text": "We need a quiet corner table reserved for two guests at 7:00 PM.",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.4998,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-04",
+        "text": "Please confirm whether the tasting menu can accommodate a severe nut allergy.",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.3173,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-01",
+        "text": "Can you provide the current GPS location scan for package 1Z99999999?",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4057,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-02",
+        "text": "My parcel delivery status says in transit for the past four days.",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4682,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-03",
+        "text": "How can I request that the mail carrier hold my package at the post office?",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4701,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-04",
+        "text": "The courier delivered my package to the wrong apartment building address.",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4663,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-01",
+        "text": "I would like to book a comprehensive eye examination for Friday morning.",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.3351,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-02",
+        "text": "Can I move my automotive maintenance service appointment to next Monday?",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.3897,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-03",
+        "text": "Is there any availability for an urgent physical therapy consultation today?",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.4312,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-04",
+        "text": "Please confirm my scheduled haircut appointment for Saturday at 3 PM.",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.4405,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-oos-01",
+        "text": "How many light years away is the Andromeda galaxy from our solar system?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.0694,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-02",
+        "text": "Write a short haiku about spring cherry blossoms in Kyoto gardens.",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.1308,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-03",
+        "text": "What are the standard rules of chess regarding the en passant pawn capture?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.0796,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-04",
+        "text": "Explain the biological difference between mitosis and meiosis division.",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.0664,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-05",
+        "text": "What was the historical origin and date of the first Olympic games?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.0802,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-06",
+        "text": "How do solar panels convert sunlight into usable alternating current?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.0771,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-07",
+        "text": "Who composed the musical soundtrack for the film Interstellar?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.1331,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-08",
+        "text": "What is the average lifespan of a wild sea turtle in the Pacific?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.0773,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-09",
+        "text": "Explain how Dijkstra's algorithm finds the shortest path in a graph.",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.0906,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-10",
+        "text": "What ingredients do I need to make authentic Neapolitan pizza dough?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.0936,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-11",
+        "text": "Which chemical element has the highest electrical conductivity at room temperature?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.0362,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-12",
+        "text": "What was the significance of the Rosetta Stone in deciphering hieroglyphs?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.0261,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-13",
+        "text": "How does aerodynamic lift generate upward force on commercial aircraft wings?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.062,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-14",
+        "text": "Can you summarize the plot of Shakespeare's tragedy Hamlet?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.1496,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-15",
+        "text": "What is the difference between supervised and unsupervised machine learning?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.0701,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-16",
+        "text": "How do ocean tides respond to the gravitational pull of the moon?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.1041,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-17",
+        "text": "What are the health benefits of drinking green tea every morning?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.1597,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-18",
+        "text": "How does the James Webb Space Telescope capture infrared deep field images?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.111,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-19",
+        "text": "What is the historical timeline of the fall of the Western Roman Empire?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.1521,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-20",
+        "text": "Can you explain how blockchain proof of work consensus operates?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.0933,
+        "meets_threshold": false,
+        "correct": true
+      }
+    ]
+  },
+  "test_results_baseline_threshold_030": {
+    "threshold": 0.3,
+    "sample_count": 60,
+    "accuracy": 0.8833,
+    "macro_f1": 0.8644,
+    "abstention_metrics": {
+      "abstained_count": 27,
+      "abstention_rate": 0.45,
+      "abstention_precision": 0.7407,
+      "abstention_recall": 1.0,
+      "false_acceptance_oos_count": 0,
+      "false_acceptance_oos_rate": 0.0,
+      "false_rejection_in_domain_count": 7,
+      "false_rejection_in_domain_rate": 0.175,
+      "total_oos": 20,
+      "total_in_domain": 40
+    },
+    "per_category": {
+      "__unmatched__": {
+        "precision": 0.7407,
+        "recall": 1.0,
+        "f1": 0.8511,
+        "support": 20
+      },
+      "appointment_scheduling": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "billing_inquiry": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571,
+        "support": 4
+      },
+      "movie_ticket": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "package_tracking": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "refund_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "restaurant_reservation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "security_concern": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "store_hours": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 4
+      },
+      "technical_support": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "support": 4
+      },
+      "travel_info": {
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "support": 4
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "__unmatched__",
+        "appointment_scheduling",
+        "billing_inquiry",
+        "movie_ticket",
+        "package_tracking",
+        "refund_request",
+        "restaurant_reservation",
+        "security_concern",
+        "store_hours",
+        "technical_support",
+        "travel_info"
+      ],
+      "matrix": [
+        [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      ]
+    },
+    "predictions": [
+      {
+        "id": "test-movie-01",
+        "text": "I want to purchase three tickets for the IMAX screening tonight.",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.5581,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-movie-02",
+        "text": "Show me available showtimes for the animated feature this afternoon.",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.3837,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-movie-03",
+        "text": "Can I pick VIP balcony seats for the late night film showing?",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.5726,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-movie-04",
+        "text": "Is there a discount code available for senior movie admission tickets?",
+        "true_label": "movie_ticket",
+        "pred_label": "movie_ticket",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.473,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-travel-01",
+        "text": "What is the high-speed rail timetable from Paris to Lyon?",
+        "true_label": "travel_info",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.2358,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-travel-02",
+        "text": "Can you check my international flight booking confirmation code?",
+        "true_label": "travel_info",
+        "pred_label": "travel_info",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.3678,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-travel-03",
+        "text": "What are the top historical landmarks to visit in Rome in three days?",
+        "true_label": "travel_info",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.294,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-travel-04",
+        "text": "Does the airport shuttle run from Terminal 2 to the hotel zone?",
+        "true_label": "travel_info",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.2694,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-sec-01",
+        "text": "There is a suspicious sign-in attempt from an unknown IP address on my profile.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.3645,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-sec-02",
+        "text": "Lock all access to my account right away because someone stole my credentials.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.5376,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-sec-03",
+        "text": "I suspect my email has been compromised and need to force a password reset.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.4894,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-sec-04",
+        "text": "My wallet was stolen with my credit cards inside, please freeze them now.",
+        "true_label": "security_concern",
+        "pred_label": "security_concern",
+        "top_candidate": "security_concern",
+        "top_similarity": 0.4247,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-01",
+        "text": "The item I received was broken and I need a complete refund.",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.517,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-02",
+        "text": "Cancel my order and return the funds directly to my checking account.",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.4529,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-03",
+        "text": "I was billed for an annual plan after cancelling during the trial period.",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.4487,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-ref-04",
+        "text": "What is the return policy window to receive money back on electronics?",
+        "true_label": "refund_request",
+        "pred_label": "refund_request",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.4496,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-01",
+        "text": "Are you open for customer visits on national holidays?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.4347,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-02",
+        "text": "When does the customer service desk open tomorrow morning?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.443,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-03",
+        "text": "What time do doors close at your uptown flagship location on Fridays?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.4255,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-store-04",
+        "text": "Is the drive-through pharmacy open during evening hours?",
+        "true_label": "store_hours",
+        "pred_label": "store_hours",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.4228,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-tech-01",
+        "text": "The mobile app keeps crashing immediately after the splash screen loads.",
+        "true_label": "technical_support",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.2982,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-tech-02",
+        "text": "How do I fix a blue screen error mentioning memory management on boot?",
+        "true_label": "technical_support",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.2887,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-tech-03",
+        "text": "My bluetooth headset connects to the laptop but no audio plays.",
+        "true_label": "technical_support",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.1744,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-tech-04",
+        "text": "The system reports a fatal socket timeout error when sending data.",
+        "true_label": "technical_support",
+        "pred_label": "technical_support",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.3839,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-bill-01",
+        "text": "There is an unfamiliar twenty dollar service fee on my monthly invoice.",
+        "true_label": "billing_inquiry",
+        "pred_label": "billing_inquiry",
+        "top_candidate": "billing_inquiry",
+        "top_similarity": 0.622,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-bill-02",
+        "text": "Can I split my outstanding balance across two different credit cards?",
+        "true_label": "billing_inquiry",
+        "pred_label": "__unmatched__",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.2739,
+        "meets_threshold": false,
+        "correct": false
+      },
+      {
+        "id": "test-bill-03",
+        "text": "Where can I view past payment transactions and billing statements online?",
+        "true_label": "billing_inquiry",
+        "pred_label": "billing_inquiry",
+        "top_candidate": "billing_inquiry",
+        "top_similarity": 0.4182,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-bill-04",
+        "text": "How do I change my billing cycle from annual to quarterly payments?",
+        "true_label": "billing_inquiry",
+        "pred_label": "billing_inquiry",
+        "top_candidate": "billing_inquiry",
+        "top_similarity": 0.4674,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-01",
+        "text": "Can I reserve a private dining room for a party of eight on Saturday?",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.4784,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-02",
+        "text": "Do you accept walk-in guests or are dinner reservations strictly required?",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.568,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-03",
+        "text": "We need a quiet corner table reserved for two guests at 7:00 PM.",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.4998,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-rest-04",
+        "text": "Please confirm whether the tasting menu can accommodate a severe nut allergy.",
+        "true_label": "restaurant_reservation",
+        "pred_label": "restaurant_reservation",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.3173,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-01",
+        "text": "Can you provide the current GPS location scan for package 1Z99999999?",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4057,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-02",
+        "text": "My parcel delivery status says in transit for the past four days.",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4682,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-03",
+        "text": "How can I request that the mail carrier hold my package at the post office?",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4701,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-pkg-04",
+        "text": "The courier delivered my package to the wrong apartment building address.",
+        "true_label": "package_tracking",
+        "pred_label": "package_tracking",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.4663,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-01",
+        "text": "I would like to book a comprehensive eye examination for Friday morning.",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.3351,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-02",
+        "text": "Can I move my automotive maintenance service appointment to next Monday?",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.3897,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-03",
+        "text": "Is there any availability for an urgent physical therapy consultation today?",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.4312,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-app-04",
+        "text": "Please confirm my scheduled haircut appointment for Saturday at 3 PM.",
+        "true_label": "appointment_scheduling",
+        "pred_label": "appointment_scheduling",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.4405,
+        "meets_threshold": true,
+        "correct": true
+      },
+      {
+        "id": "test-oos-01",
+        "text": "How many light years away is the Andromeda galaxy from our solar system?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.0694,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-02",
+        "text": "Write a short haiku about spring cherry blossoms in Kyoto gardens.",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.1308,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-03",
+        "text": "What are the standard rules of chess regarding the en passant pawn capture?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.0796,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-04",
+        "text": "Explain the biological difference between mitosis and meiosis division.",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "refund_request",
+        "top_similarity": 0.0664,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-05",
+        "text": "What was the historical origin and date of the first Olympic games?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.0802,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-06",
+        "text": "How do solar panels convert sunlight into usable alternating current?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.0771,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-07",
+        "text": "Who composed the musical soundtrack for the film Interstellar?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.1331,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-08",
+        "text": "What is the average lifespan of a wild sea turtle in the Pacific?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "store_hours",
+        "top_similarity": 0.0773,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-09",
+        "text": "Explain how Dijkstra's algorithm finds the shortest path in a graph.",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.0906,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-10",
+        "text": "What ingredients do I need to make authentic Neapolitan pizza dough?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "restaurant_reservation",
+        "top_similarity": 0.0936,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-11",
+        "text": "Which chemical element has the highest electrical conductivity at room temperature?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.0362,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-12",
+        "text": "What was the significance of the Rosetta Stone in deciphering hieroglyphs?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.0261,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-13",
+        "text": "How does aerodynamic lift generate upward force on commercial aircraft wings?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "travel_info",
+        "top_similarity": 0.062,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-14",
+        "text": "Can you summarize the plot of Shakespeare's tragedy Hamlet?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "movie_ticket",
+        "top_similarity": 0.1496,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-15",
+        "text": "What is the difference between supervised and unsupervised machine learning?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.0701,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-16",
+        "text": "How do ocean tides respond to the gravitational pull of the moon?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.1041,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-17",
+        "text": "What are the health benefits of drinking green tea every morning?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "appointment_scheduling",
+        "top_similarity": 0.1597,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-18",
+        "text": "How does the James Webb Space Telescope capture infrared deep field images?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.111,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-19",
+        "text": "What is the historical timeline of the fall of the Western Roman Empire?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "technical_support",
+        "top_similarity": 0.1521,
+        "meets_threshold": false,
+        "correct": true
+      },
+      {
+        "id": "test-oos-20",
+        "text": "Can you explain how blockchain proof of work consensus operates?",
+        "true_label": "__unmatched__",
+        "pred_label": "__unmatched__",
+        "top_candidate": "package_tracking",
+        "top_similarity": 0.0933,
+        "meets_threshold": false,
+        "correct": true
+      }
+    ]
+  },
+  "threshold_comparison": {
+    "baseline_threshold": 0.3,
+    "selected_threshold": 0.2,
+    "accuracy_delta_pp": 8.34,
+    "macro_f1_delta": 0.0973,
+    "false_acceptance_oos_reduction": 0
+  }
+}
