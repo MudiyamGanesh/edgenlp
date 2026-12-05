@@ -1,3 +1,4 @@
+import gc
 import time
 from typing import Dict, Any, Optional, Tuple, List
 import numpy as np
@@ -113,6 +114,12 @@ class InferenceSessionManager:
         current_mtime = target_path.stat().st_mtime if target_path.exists() else 0.0
         if key in self._ort_sessions and self._ort_mtimes.get(key) == current_mtime:
             return self._ort_sessions[key]
+
+        # Keep at most one ORT session in memory on constrained environments (e.g. 512MB RAM)
+        if self._ort_sessions:
+            self._ort_sessions.clear()
+            self._ort_mtimes.clear()
+            gc.collect()
 
         session = self._create_ort_session(str(target_path))
         self._ort_sessions[key] = session
