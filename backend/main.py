@@ -138,6 +138,11 @@ def list_models() -> List[Dict[str, Any]]:
 
 @app.post("/api/predict")
 def run_predict(req: PredictRequest) -> Dict[str, Any]:
+    if req.precision.lower() == "fp32" and os.getenv("DISABLE_FP32_EXACT", "").lower() in ("1", "true", "yes"):
+        raise HTTPException(
+            status_code=400,
+            detail="Exact (FP32) mode exceeds the 512 MB Free Plan RAM limit. Please use Balanced or Fast mode."
+        )
     try:
         return predict(text=req.text, model_id=req.model_id, precision=req.precision)
     except Exception as e:
