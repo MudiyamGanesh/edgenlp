@@ -1,4 +1,6 @@
-const API_BASE_URL = "http://localhost:8000/api";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "https://edgenlp-backend.onrender.com/api";
+const EXACT_API_BASE_URL = import.meta.env.VITE_EXACT_API_BASE_URL || "https://edgenlp-sentiment-exact.onrender.com/api";
+const INTENT_API_BASE_URL = import.meta.env.VITE_INTENT_API_BASE_URL || "https://edgenlp-intent.onrender.com/api";
 
 export async function fetchHealth() {
   const res = await fetch(`${API_BASE_URL}/health`);
@@ -13,7 +15,8 @@ export async function fetchModels() {
 }
 
 export async function predict(text, modelId, precision = "fp32") {
-  const res = await fetch(`${API_BASE_URL}/predict`, {
+  const baseUrl = precision === "fp32" ? EXACT_API_BASE_URL : API_BASE_URL;
+  const res = await fetch(`${baseUrl}/predict`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -68,13 +71,13 @@ export function getExportUrl(exportType, target, modelId) {
 }
 
 export async function fetchDefaultIntentCandidates() {
-  const res = await fetch(`${API_BASE_URL}/intent/default-candidates`);
+  const res = await fetch(`${INTENT_API_BASE_URL}/intent/default-candidates`);
   if (!res.ok) throw new Error("Failed to load default intent candidates");
   return res.json();
 }
 
 export async function matchIntent(text, candidates = null, threshold = 0.3) {
-  const res = await fetch(`${API_BASE_URL}/intent/match`, {
+  const res = await fetch(`${INTENT_API_BASE_URL}/intent/match`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -91,7 +94,7 @@ export async function matchIntent(text, candidates = null, threshold = 0.3) {
 }
 
 export async function evaluateIntentMatcher() {
-  const res = await fetch(`${API_BASE_URL}/intent/evaluate-matcher`, {
+  const res = await fetch(`${INTENT_API_BASE_URL}/intent/evaluate-matcher`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({})

@@ -177,7 +177,7 @@ export default function IntentClassificationView({ onNavigate }) {
           <h1 className="compact-header-title">Intent Classification</h1>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div className="compact-header-actions">
           <button
             type="button"
             className="btn-secondary"
@@ -239,7 +239,7 @@ export default function IntentClassificationView({ onNavigate }) {
                 >
                   {ex.label}
                 </button>
-                {idx < EXAMPLES.length - 1 && <span aria-hidden="true">&middot;</span>}
+                {idx < EXAMPLES.length - 1 && <span className="example-dot" aria-hidden="true">&middot;</span>}
               </React.Fragment>
             ))}
           </div>

@@ -30,13 +30,13 @@ export default function HomeView({ onNavigate }) {
   return (
     <div className="hero-shell fade-in">
       {/* Centered Brand Logo */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
+      <div className="hero-brand-row">
         <img
           src="/logo.png"
           alt="EdgeNLP logo"
-          style={{ height: '32px', width: 'auto', display: 'block', objectFit: 'contain' }}
+          className="hero-brand-logo"
         />
-        <span className="brand-wordmark" style={{ cursor: 'default', fontSize: '20px' }}>
+        <span className="brand-wordmark hero-brand-name">
           EdgeNLP
         </span>
       </div>
@@ -107,7 +107,7 @@ export default function HomeView({ onNavigate }) {
         <div className="living-preview" aria-live="polite">
           <p className="living-preview-desc">{activeWorkflow.description}</p>
           <div className="living-preview-sample">
-            <span style={{ fontSize: '13px', color: 'var(--color-charcoal)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span className="living-preview-sample-text">
               {activeWorkflow.sampleInput}
             </span>
             <span className="font-mono tabular-nums" style={{ fontSize: '12px', fontWeight: 500, color: 'var(--color-signal-red)', whiteSpace: 'nowrap' }}>

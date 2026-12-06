@@ -156,7 +156,7 @@ export default function SentimentAnalysisView({ onNavigate }) {
                 >
                   {ex.label}
                 </button>
-                {idx < EXAMPLES.length - 1 && <span aria-hidden="true">&middot;</span>}
+                {idx < EXAMPLES.length - 1 && <span className="example-dot" aria-hidden="true">&middot;</span>}
               </React.Fragment>
             ))}
           </div>
