@@ -36,41 +36,63 @@ class IntentEmbeddingMatcher:
         self.model_id = model_id
         self._tokenizer = None
         self._model = None
+        self._ort_session = None
         self._device = "cpu"
         self._candidate_cache: Dict[str, np.ndarray] = {}
 
+    def _get_onnx_path(self):
+        slug = self.model_id.replace("/", "--").replace(" ", "_").strip()
+        return MODELS_CACHE_DIR / slug / "model_int8.onnx"
+
     def unload(self):
-        """Release cached PyTorch model and tokenizer to free RAM."""
-        had_model = self._model is not None or self._tokenizer is not None
+        """Release cached model/session and tokenizer to free RAM."""
+        had_model = self._model is not None or self._ort_session is not None or self._tokenizer is not None
         self._model = None
+        self._ort_session = None
         self._tokenizer = None
         if had_model:
             gc.collect()
 
     def _ensure_model_loaded(self):
-        if self._model is None or self._tokenizer is None:
-            if os.getenv("LOW_MEMORY_MODE", "").lower() in ("1", "true", "yes"):
-                from backend.engine.inference import session_manager
-                session_manager.invalidate_cache()
-                gc.collect()
-            from transformers import AutoTokenizer, AutoModel
-            try:
-                self._tokenizer = AutoTokenizer.from_pretrained(self.model_id)
+        if (self._model is not None or self._ort_session is not None) and self._tokenizer is not None:
+            return
+        if os.getenv("LOW_MEMORY_MODE", "").lower() in ("1", "true", "yes"):
+            from backend.engine.inference import session_manager
+            session_manager.invalidate_cache()
+            gc.collect()
+        from transformers import AutoTokenizer
+        onnx_path = self._get_onnx_path()
+        try:
+            self._tokenizer = AutoTokenizer.from_pretrained(self.model_id)
+            if onnx_path.exists():
+                import onnxruntime as ort
+                low_mem = os.getenv("LOW_MEMORY_MODE", "").lower() in ("1", "true", "yes")
+                sess_options = ort.SessionOptions()
+                sess_options.intra_op_num_threads = 2 if low_mem else 4
+                sess_options.inter_op_num_threads = 1
+                if low_mem:
+                    sess_options.enable_cpu_mem_arena = False
+                    sess_options.enable_mem_pattern = False
+                    sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+                else:
+                    sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+                self._ort_session = ort.InferenceSession(str(onnx_path), sess_options, providers=["CPUExecutionProvider"])
+            else:
+                from transformers import AutoModel
                 self._model = AutoModel.from_pretrained(self.model_id)
                 self._model.eval()
                 self._model.to(self._device)
-            except Exception as e:
-                raise RuntimeError(
-                    f"Failed to load sentence embedding model '{self.model_id}': {str(e)}. "
-                    "Ensure network access for the first download or verify local cache."
-                )
+        except Exception as e:
+            raise RuntimeError(
+                f"Failed to load sentence embedding model '{self.model_id}': {str(e)}. "
+                "Ensure network access for the first download or verify local cache."
+            )
 
     def encode_texts(self, texts: List[str], max_length: int = 128) -> np.ndarray:
         """
         Encode a list of texts into normalized 384-dimensional sentence embeddings
         using mean pooling over token embeddings.
         """
-        import torch
         self._ensure_model_loaded()
         if not texts:
             return np.empty((0, 384), dtype=np.float32)
@@ -78,6 +100,27 @@ class IntentEmbeddingMatcher:
         # Clean and truncate texts safely
         cleaned_texts = [t.strip() if t and t.strip() else " " for t in texts]
 
+        if self._ort_session is not None:
+            inputs = self._tokenizer(
+                cleaned_texts,
+                padding=True,
+                truncation=True,
+                max_length=max_length,
+                return_tensors="np"
+            )
+            ort_inputs = {
+                "input_ids": inputs["input_ids"].astype(np.int64),
+                "attention_mask": inputs["attention_mask"].astype(np.int64),
+            }
+            token_embeddings = self._ort_session.run(None, ort_inputs)[0]
+            mask = np.expand_dims(inputs["attention_mask"].astype(np.float32), axis=-1)
+            sum_embeddings = np.sum(token_embeddings * mask, axis=1)
+            sum_mask = np.clip(mask.sum(axis=1), a_min=1e-9, a_max=None)
+            pooled = sum_embeddings / sum_mask
+            norm = np.linalg.norm(pooled, ord=2, axis=1, keepdims=True)
+            return (pooled / np.clip(norm, a_min=1e-9, a_max=None)).astype(np.float32)
+
+        import torch
         inputs = self._tokenizer(
             cleaned_texts,
             padding=True,
