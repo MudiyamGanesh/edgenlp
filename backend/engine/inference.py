@@ -1,10 +1,10 @@
 import gc
+import os
 import time
 from typing import Dict, Any, Optional, Tuple, List
 import numpy as np
-import torch
 import onnxruntime as ort
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from transformers import AutoTokenizer
 
 from backend.config import MAX_SEQUENCE_LENGTH, ONNX_THREADS
 from backend.engine.model_registry import get_model_metadata, SUPPORTED_MODELS
@@ -66,6 +66,9 @@ class InferenceSessionManager:
         return self._tokenizers[lookup_id]
 
     def get_pytorch_model(self, model_id: str):
+        import torch
+        from transformers import AutoModelForSequenceClassification
+
         if model_id == "bert-tiny-sst2-distilled":
             from backend.engine.distiller import KnowledgeDistiller
             distiller = KnowledgeDistiller()
@@ -93,10 +96,16 @@ class InferenceSessionManager:
         return self._pytorch_models[model_id]
 
     def _create_ort_session(self, onnx_path: str) -> ort.InferenceSession:
+        low_mem = os.getenv("LOW_MEMORY_MODE", "").lower() in ("1", "true", "yes")
         sess_options = ort.SessionOptions()
-        sess_options.intra_op_num_threads = ONNX_THREADS
+        sess_options.intra_op_num_threads = 2 if low_mem else ONNX_THREADS
         sess_options.inter_op_num_threads = 1
-        sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+        if low_mem:
+            sess_options.enable_cpu_mem_arena = False
+            sess_options.enable_mem_pattern = False
+            sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+        else:
+            sess_options.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         return ort.InferenceSession(onnx_path, sess_options, providers=["CPUExecutionProvider"])
 
     def get_ort_session(self, model_id: str, precision: str) -> ort.InferenceSession:
@@ -120,6 +129,10 @@ class InferenceSessionManager:
             self._ort_sessions.clear()
             self._ort_mtimes.clear()
             gc.collect()
+
+        if os.getenv("LOW_MEMORY_MODE", "").lower() in ("1", "true", "yes"):
+            from backend.engine.intent_matcher import intent_matcher
+            intent_matcher.unload()
 
         session = self._create_ort_session(str(target_path))
         self._ort_sessions[key] = session
@@ -165,6 +178,7 @@ def predict(
     # 2. Inference execution timing
     precision_clean = precision.lower().strip()
     if precision_clean == "pytorch":
+        import torch
         pt_model = session_manager.get_pytorch_model(model_id)
         pt_inputs = {
             "input_ids": torch.tensor(inputs["input_ids"], dtype=torch.long),

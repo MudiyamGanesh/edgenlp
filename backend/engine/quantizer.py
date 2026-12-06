@@ -13,12 +13,10 @@ if sys.platform == "win32":
     except Exception:
         pass
 
-import torch
-import onnx
 import numpy as np
 import json
 import onnxruntime.quantization as oq
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+from transformers import AutoTokenizer
 
 from backend.config import MODELS_CACHE_DIR, MAX_SEQUENCE_LENGTH, DATA_DIR, DEFAULT_SENTIMENT_MODEL
 
@@ -76,6 +74,9 @@ def export_to_onnx(model_id: str, force: bool = False) -> Dict[str, Any]:
     Export a Hugging Face SequenceClassification model to ONNX FP32 format.
     Validates model graph with onnx.checker.
     """
+    import torch
+    import onnx
+    from transformers import AutoModelForSequenceClassification
     paths = get_model_paths(model_id)
     fp32_path = paths["fp32_onnx"]
 
@@ -143,6 +144,7 @@ def quantize_to_int8(model_id: str, force: bool = False) -> Dict[str, Any]:
     Apply dynamic INT8 quantization to the FP32 ONNX model using ONNX Runtime.
     Measures actual disk sizes and compression ratio.
     """
+    import onnx
     paths = get_model_paths(model_id)
     fp32_path = paths["fp32_onnx"]
     int8_path = paths["int8_onnx"]
@@ -250,6 +252,7 @@ def quantize_to_static_int8(model_id: str, calibration_samples: int = 100, force
     Apply static INT8 quantization (QDQ format) to the FP32 ONNX model using representative calibration data.
     Uses sst2_distill_train.json calibration data (independent from held-out SST-2 validation split).
     """
+    import onnx
     paths = get_model_paths(model_id)
     fp32_path = paths["fp32_onnx"]
     static_path = paths["static_int8_onnx"]

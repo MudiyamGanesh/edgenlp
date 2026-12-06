@@ -1,10 +1,10 @@
+import gc
+import os
 import time
 import hashlib
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional, Tuple
 import numpy as np
-import torch
-from transformers import AutoTokenizer, AutoModel
 
 from backend.config import MODELS_CACHE_DIR
 
@@ -39,8 +39,21 @@ class IntentEmbeddingMatcher:
         self._device = "cpu"
         self._candidate_cache: Dict[str, np.ndarray] = {}
 
+    def unload(self):
+        """Release cached PyTorch model and tokenizer to free RAM."""
+        had_model = self._model is not None or self._tokenizer is not None
+        self._model = None
+        self._tokenizer = None
+        if had_model:
+            gc.collect()
+
     def _ensure_model_loaded(self):
         if self._model is None or self._tokenizer is None:
+            if os.getenv("LOW_MEMORY_MODE", "").lower() in ("1", "true", "yes"):
+                from backend.engine.inference import session_manager
+                session_manager.invalidate_cache()
+                gc.collect()
+            from transformers import AutoTokenizer, AutoModel
             try:
                 self._tokenizer = AutoTokenizer.from_pretrained(self.model_id)
                 self._model = AutoModel.from_pretrained(self.model_id)
@@ -57,6 +70,7 @@ class IntentEmbeddingMatcher:
         Encode a list of texts into normalized 384-dimensional sentence embeddings
         using mean pooling over token embeddings.
         """
+        import torch
         self._ensure_model_loaded()
         if not texts:
             return np.empty((0, 384), dtype=np.float32)
